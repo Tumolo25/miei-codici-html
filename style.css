@@ -1192,24 +1192,34 @@ textarea:disabled {
 .progress-legend {
   display: flex;
   justify-content: space-between;
-  font-size: 0.76rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   background-color: #ffffff;
   color: #334155;
-  margin-top: 0.25rem;
+  margin-top: 0.35rem;
   font-weight: 600;
 }
 
 .dot {
   display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: 50%;
-  margin-right: 0.25rem;
+  margin-right: 0.3rem;
+  vertical-align: middle;
 }
 
-.dot-comm { background-color: #14532d; }
-.dot-match { background-color: #0f766e; }
+.dot-comm {
+  background-color: #14532d;
+}
+
+.dot-match {
+  background-color: #0f766e;
+  border: 1px solid #002b49;
+}
 
 .card-footer {
   padding: 0.875rem 1.25rem;
@@ -1979,7 +1989,7 @@ textarea:disabled {
 }
 
 /* ==========================================================================
-   10. RE-DESIGN POST-USABILITY TEST (Assignment 4 — P5, P6, P7)
+   10. RE-DESIGN POST-USABILITY TEST (Assignment 4 — P1–P7 & Checkout Polish)
    ========================================================================== */
 .hero-refund-box {
   background-color: #dcfce7;
@@ -1989,7 +1999,7 @@ textarea:disabled {
   border-radius: 8px;
   padding: 0.75rem 0.95rem;
   margin-bottom: 1rem;
-  font-size: 0.87rem;
+  font-size: 0.88rem;
   line-height: 1.5;
 }
 
@@ -2015,13 +2025,18 @@ textarea:disabled {
   color: #334155;
 }
 
-.btn-clear-search {
+.btn-clear-search,
+.btn-clear-search span {
   background-color: #fff7ed;
   color: #b93800;
+}
+
+.btn-clear-search {
   border-color: #b93800;
 }
 
-.btn-clear-search:hover:not(:disabled) {
+.btn-clear-search:hover:not(:disabled),
+.btn-clear-search:hover:not(:disabled) span {
   background-color: #b93800;
   color: #ffffff;
   border-color: #9a2e00;
@@ -2037,4 +2052,48 @@ textarea:disabled {
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1.5;
+}
+
+/* Miglioramenti UX Checkout (chiarezza dati demo, anonimato evidenziato e guida submit) */
+.checkout-demo-note {
+  margin-top: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #e0f2fe;
+  color: #002b49;
+  border: 1px solid #7dd3fc;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.checkout-demo-note strong,
+.checkout-demo-note span {
+  background-color: #e0f2fe;
+  color: #002b49;
+}
+
+.checkout-submit-hint {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.5;
+  background-color: #ffffff;
+  color: #334155;
+  width: 100%;
+  text-align: center;
+}
+
+.checkout-submit-hint.ready {
+  color: #14532d;
+}
+
+.anon-box-group.is-checked {
+  background-color: #dcfce7;
+  border-color: #15803d;
+}
+
+.anon-box-group.is-checked label,
+.anon-box-group.is-checked span {
+  background-color: #dcfce7;
+  color: #14532d;
 }
