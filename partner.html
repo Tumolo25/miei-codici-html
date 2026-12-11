@@ -10,8 +10,8 @@
   <meta property="og:title" content="I Nostri Partner e Collaboratori | UniTo Crowd — Funds TOgether">
   <meta property="og:description" content="Esplora i 16 partner istituzionali, le fondazioni filantropiche e le imprese CSR accreditate presso l'Università di Torino in ordine alfabetico A-Z.">
   <meta property="og:url" content="https://tumolo25.github.io/miei-codici-html/partner.html">
-  <meta property="og:updated_time" content="2026-11-16T09:00:00Z">
-  <meta property="article:modified_time" content="2026-11-16T09:00:00Z">
+  <meta property="og:updated_time" content="2026-12-11T10:00:00Z">
+  <meta property="article:modified_time" content="2026-12-11T10:00:00Z">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -23,7 +23,7 @@
         "url": "https://tumolo25.github.io/miei-codici-html/partner.html",
         "name": "I Nostri Partner e Collaboratori Istituzionali — UniTo Crowd Funds TOgether",
         "inLanguage": "it-IT",
-        "dateModified": "2026-11-16"
+        "dateModified": "2026-12-11"
       },
       {
         "@type": "BreadcrumbList",
@@ -441,6 +441,10 @@
                    placeholder="Digita il nome dell'ente, fondazione o azienda (es. Compagnia di San Paolo, Alpine BioTech, CRT, OIM)..."
                    data-placeholder-it="Digita il nome dell'ente, fondazione o azienda (es. Compagnia di San Paolo, Alpine BioTech, CRT, OIM)..."
                    data-placeholder-en="Type the name of the institution, foundation, or company (e.g. Compagnia di San Paolo, Alpine BioTech, CRT)...">
+            <button type="button" id="clear-partner-search-btn" class="btn btn-clear-search" style="display:none;"
+                    data-it="✕ Cancella ricerca" data-en="✕ Clear search">
+              ✕ Cancella ricerca
+            </button>
             <button type="button" id="reset-partner-filters-btn" class="btn btn-outline"
                     data-it="↺ Mostra Tutti (16)" data-en="↺ Show All (16)">
               ↺ Mostra Tutti (16)
@@ -453,6 +457,9 @@
           </div>
         </div>
       </section>
+
+      <!-- Notifica automatica azzeramento ricerca vuota al cambio categoria -->
+      <div id="partner-auto-notice" class="catalog-auto-notice" style="display:none;" role="status" aria-live="polite"></div>
 
       <!-- Empty State per la ricerca Partner -->
       <div id="partner-empty-state" class="empty-state-box" style="display:none;" role="status" aria-live="polite">
@@ -511,7 +518,7 @@
                 <span class="sr-only"> — Università Milano-Bicocca</span>
               </button>
               <a href="https://www.unimib.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                unimib.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                unimib.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -541,7 +548,7 @@
                 <span class="sr-only"> — Ginger Crowdfunding</span>
               </button>
               <a href="https://www.gingercrowdfunding.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                ginger.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                ginger.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -571,7 +578,7 @@
                 <span class="sr-only"> — Università di Firenze</span>
               </button>
               <a href="https://www.unifi.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                unifi.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                unifi.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -596,11 +603,11 @@
               </div>
             </div>
             <div class="partner-card-actions">
-              <button type="button" class="btn btn-outline" data-open-partner-modal="unito">
+              <button type="button" class="btn btn-primary" data-open-partner-modal="unito">
                 <span aria-hidden="true">📊</span> <span data-it="Report Impatto" data-en="Impact Report">Report Impatto</span>
                 <span class="sr-only"> — Università di Torino</span>
               </button>
-              <a href="catalogo.html#catalog-projects-grid" class="btn btn-primary" data-it="Vedi i 9 Progetti →" data-en="View 9 Projects →">Vedi i 9 Progetti →</a>
+              <a href="catalogo.html#catalog-projects-grid" class="btn btn-outline" data-it="Vedi i 9 Progetti →" data-en="View 9 Projects →">Vedi i 9 Progetti →</a>
             </div>
           </article>
         </div>
@@ -645,7 +652,7 @@
                 <span class="sr-only"> — BCC Centropadana e BCC Milano</span>
               </button>
               <a href="https://www.bccmilano.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                bccmilano.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                bccmilano.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -675,7 +682,7 @@
                 <span class="sr-only"> — CiviBank Sparkasse</span>
               </button>
               <a href="https://www.civibank.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                civibank.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                civibank.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -700,11 +707,11 @@
               </div>
             </div>
             <div class="partner-card-actions">
-              <button type="button" class="btn btn-outline" data-open-partner-modal="sanpaolo">
-                <span aria-hidden="true">📊</span> <span data-it="Scheda Impatto" data-en="Impact Card">Scheda Impatto</span>
+              <button type="button" class="btn btn-primary" data-open-partner-modal="sanpaolo">
+                <span aria-hidden="true">📊</span> <span data-it="Scheda Impatto" data-en="Impact Report">Scheda Impatto</span>
                 <span class="sr-only"> — Compagnia di San Paolo</span>
               </button>
-              <a href="progetto.html?proj=milk-act#main-content" class="btn btn-secondary" data-it="Vedi MILK-ACT →" data-en="View MILK-ACT →">Vedi MILK-ACT →</a>
+              <a href="progetto.html?proj=milk-act#main-content" class="btn btn-outline" data-it="Vedi MILK-ACT →" data-en="View MILK-ACT →">Vedi MILK-ACT →</a>
             </div>
           </article>
 
@@ -733,7 +740,7 @@
                 <span class="sr-only"> — Fondazione CRT</span>
               </button>
               <a href="https://www.fondazionecrt.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                fondazionecrt.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                fondazionecrt.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -779,7 +786,7 @@
                 <span class="sr-only"> — Città Metropolitana di Torino</span>
               </button>
               <a href="http://www.cittametropolitana.torino.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                torino.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                torino.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -809,7 +816,7 @@
                 <span class="sr-only"> — CSV Volontariato</span>
               </button>
               <a href="https://www.csvnet.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                csvnet.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                csvnet.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -839,7 +846,7 @@
                 <span class="sr-only"> — OIM Italia ONU</span>
               </button>
               <a href="https://italy.iom.int" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                italy.iom.int <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                italy.iom.int <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -869,7 +876,7 @@
                 <span class="sr-only"> — Regione Piemonte</span>
               </button>
               <a href="https://www.regione.piemonte.it" target="_blank" rel="noopener" class="ext-link partner-ext-url">
-                regione.piemonte.it <span class="ext-badge"><span aria-hidden="true">↗</span> esterno</span>
+                regione.piemonte.it <span class="ext-badge"><span aria-hidden="true">↗</span> <span data-it="esterno" data-en="external">esterno</span></span>
               </a>
             </div>
           </article>
@@ -910,11 +917,11 @@
               </div>
             </div>
             <div class="partner-card-actions">
-              <button type="button" class="btn btn-secondary" data-open-partner-modal="alpine">
-                <span aria-hidden="true">📊</span> <span data-it="Report ESG" data-en="ESG Report">Report ESG</span>
+              <button type="button" class="btn btn-primary" data-open-partner-modal="alpine">
+                <span aria-hidden="true">📊</span> <span data-it="Report ESG (15.000 €)" data-en="ESG Report (€15,000)">Report ESG (15.000 €)</span>
                 <span class="sr-only"> — Alpine BioTech</span>
               </button>
-              <a href="progetto.html?proj=bright#tab-aggiornamenti" class="btn btn-primary" data-it="Vedi BRIGHT →" data-en="View BRIGHT →">Vedi BRIGHT →</a>
+              <a href="progetto.html?proj=bright#tab-aggiornamenti" class="btn btn-outline" data-it="Vedi BRIGHT →" data-en="View BRIGHT →">Vedi BRIGHT →</a>
             </div>
           </article>
 
@@ -938,7 +945,7 @@
               </div>
             </div>
             <div class="partner-card-actions">
-              <button type="button" class="btn btn-outline" data-open-partner-modal="cogeser">
+              <button type="button" class="btn btn-secondary" data-open-partner-modal="cogeser">
                 <span aria-hidden="true">📊</span> <span data-it="Scheda Impatto" data-en="Impact Card">Scheda Impatto</span>
                 <span class="sr-only"> — Cogeser Energia</span>
               </button>
@@ -969,7 +976,7 @@
               </div>
             </div>
             <div class="partner-card-actions">
-              <button type="button" class="btn btn-outline" data-open-partner-modal="snodi">
+              <button type="button" class="btn btn-secondary" data-open-partner-modal="snodi">
                 <span aria-hidden="true">📊</span> <span data-it="Scheda Impatto" data-en="Impact Card">Scheda Impatto</span>
                 <span class="sr-only"> — S-NODI</span>
               </button>
@@ -1021,7 +1028,9 @@
         <span class="sr-only" data-it="Chiudi scheda impatto" data-en="Close impact report">Chiudi scheda impatto</span>
       </button>
 
-      <span class="badge badge-active" id="csr-modal-badge" style="margin-bottom:0.5rem;">
+      <span class="badge badge-active" id="csr-modal-badge" style="margin-bottom:0.5rem;"
+            data-it="✓ Rendicontazione Certificata CSR / ESG — Università di Torino"
+            data-en="✓ Certified CSR / ESG Impact Report — University of Turin">
         ✓ Rendicontazione Certificata CSR / ESG — Università di Torino
       </span>
       <h2 id="csr-modal-title" style="font-size:1.45rem; margin-bottom:0.375rem;">
@@ -1033,7 +1042,7 @@
 
       <div class="csr-kpi-grid">
         <div class="csr-kpi-navy">
-          <span class="csr-kpi-label" data-it="Contributo Erogato" data-en="Total Disbursed">Contributo Erogato</span>
+          <span class="csr-kpi-label" data-it="Contributo Donato (CSR)" data-en="Total Donated (CSR)">Contributo Donato (CSR)</span>
           <strong id="csr-modal-amount" class="csr-kpi-val">15.000 €</strong>
         </div>
         <div class="csr-kpi-green">
@@ -1061,7 +1070,7 @@
           <span aria-hidden="true">🖨️</span> <span data-it="Stampa Scheda ESG (PDF)" data-en="Print ESG Report Card (PDF)">Stampa Scheda ESG (PDF)</span>
         </button>
         <div style="display:flex; gap:0.5rem;">
-          <a href="progetto.html?proj=bright#tab-budget" id="csr-modal-proj-link" class="btn btn-primary"
+          <a href="progetto.html?proj=bright#tab-aggiornamenti" id="csr-modal-proj-link" class="btn btn-primary"
              data-it="Apri Timeline Progetto Sostenuto →" data-en="Open Supported Project Timeline →">
             Apri Timeline Progetto Sostenuto →
           </a>
@@ -1144,120 +1153,263 @@
       const searchInput = document.getElementById('partner-search-input');
       const countEl = document.getElementById('partner-visible-count');
       const emptyBox = document.getElementById('partner-empty-state');
-      const resetBtn = document.getElementById('reset-partner-filters-btn');
-      const emptyResetBtn = document.getElementById('partner-empty-reset-btn');
+      const resetBtn = document.getElementById("reset-partner-filters-btn");
+      const emptyResetBtn = document.getElementById("partner-empty-reset-btn");
+      const clearSearchBtn = document.getElementById("clear-partner-search-btn");
+      const autoNoticeEl = document.getElementById("partner-auto-notice");
 
-      let activeCat = 'all';
-      let activeQuery = '';
+      let activeCat = "all";
+      let activeQuery = "";
+      let lastAutoClearedQuery = "";
       let lastPartnerTrigger = null;
+
+      function syncClearBtn() {
+        if (clearSearchBtn) {
+          clearSearchBtn.style.display = activeQuery ? "inline-flex" : "none";
+        }
+      }
+
+      function showAutoNotice(oldQ) {
+        if (!autoNoticeEl) return;
+        lastAutoClearedQuery = oldQ;
+        const lang = sessionStorage.getItem("unito_lang") || "it";
+        autoNoticeEl.textContent = lang === "en"
+          ? `ℹ️ Search "${oldQ}" was automatically cleared to display partners in the selected category.`
+          : `ℹ️ La ricerca "${oldQ}" è stata azzerata automaticamente per mostrare gli enti della categoria selezionata.`;
+        autoNoticeEl.style.display = "block";
+      }
+
+      function hideAutoNotice() {
+        lastAutoClearedQuery = "";
+        if (autoNoticeEl) {
+          autoNoticeEl.style.display = "none";
+          autoNoticeEl.textContent = "";
+        }
+      }
+
+      function countMatches(cat, q) {
+        let total = 0;
+        sections.forEach(sec => {
+          const secCat = sec.getAttribute("data-partner-section");
+          if (cat !== "all" && cat !== secCat) return;
+          sec.querySelectorAll(".partner-card").forEach(card => {
+            if (!q || card.textContent.toLowerCase().includes(q.toLowerCase())) {
+              total++;
+            }
+          });
+        });
+        return total;
+      }
 
       function filterPartners() {
         let totalVisible = 0;
 
         sections.forEach(sec => {
-          const secCat = sec.getAttribute('data-partner-section');
-          const catMatch = activeCat === 'all' || activeCat === secCat;
-          const secCards = Array.from(sec.querySelectorAll('.partner-card'));
+          const secCat = sec.getAttribute("data-partner-section");
+          const catMatch = activeCat === "all" || activeCat === secCat;
+          const secCards = Array.from(sec.querySelectorAll(".partner-card"));
           let visibleInSec = 0;
 
           secCards.forEach(card => {
             const textMatch = !activeQuery || card.textContent.toLowerCase().includes(activeQuery.toLowerCase());
             if (catMatch && textMatch) {
-              card.style.display = 'flex';
+              card.style.display = "flex";
               visibleInSec++;
               totalVisible++;
             } else {
-              card.style.display = 'none';
+              card.style.display = "none";
             }
           });
 
-          sec.style.display = visibleInSec > 0 ? 'block' : 'none';
+          sec.style.display = visibleInSec > 0 ? "block" : "none";
         });
 
         if (countEl) countEl.textContent = totalVisible;
-        if (emptyBox) emptyBox.style.display = totalVisible === 0 ? 'block' : 'none';
+        if (emptyBox) emptyBox.style.display = totalVisible === 0 ? "block" : "none";
+        syncClearBtn();
       }
 
       catBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCat = btn.getAttribute('data-partner-cat');
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-partner-cat");
           catBtns.forEach(b => {
             const isActive = b === btn;
-            b.classList.toggle('active', isActive);
-            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-pressed", isActive ? "true" : "false");
           });
+          if (activeQuery && countMatches(activeCat, activeQuery) === 0) {
+            const cleared = activeQuery;
+            activeQuery = "";
+            if (searchInput) searchInput.value = "";
+            showAutoNotice(cleared);
+          } else {
+            hideAutoNotice();
+          }
           filterPartners();
         });
       });
 
       if (searchInput) {
-        searchInput.addEventListener('input', () => {
+        searchInput.addEventListener("input", () => {
           activeQuery = searchInput.value.trim();
+          hideAutoNotice();
+          filterPartners();
+        });
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener("click", () => {
+          activeQuery = "";
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          hideAutoNotice();
           filterPartners();
         });
       }
 
       function resetPartnerView() {
-        activeCat = 'all';
-        activeQuery = '';
-        if (searchInput) searchInput.value = '';
+        activeCat = "all";
+        activeQuery = "";
+        if (searchInput) searchInput.value = "";
+        hideAutoNotice();
         catBtns.forEach(b => {
-          const isAll = b.getAttribute('data-partner-cat') === 'all';
-          b.classList.toggle('active', isAll);
-          b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+          const isAll = b.getAttribute("data-partner-cat") === "all";
+          b.classList.toggle("active", isAll);
+          b.setAttribute("aria-pressed", isAll ? "true" : "false");
         });
         filterPartners();
       }
 
-      if (resetBtn) resetBtn.addEventListener('click', resetPartnerView);
-      if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetPartnerView);
+      if (resetBtn) resetBtn.addEventListener("click", resetPartnerView);
+      if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetPartnerView);
 
-      // Database Modale Scheda Impatto CSR per i Partner principali (stringhe protette con doppi apici / template literals)
+      // Database Modale Scheda Impatto CSR bilingue (IT / EN) sincronizzato con unito_lang (Re-design P2)
       const PARTNER_MODAL_DB = {
         alpine: {
-          title: "Alpine BioTech & Digital Solutions — Corporate ESG Report",
-          desc: "Rendicontazione certificata dei contributi CSR erogati da Alpine BioTech a favore dei laboratori dell'Università degli Studi di Torino (Bilancio di Sostenibilità 2026).",
-          amount: "15.000 €",
-          leverage: "+15.000 € (2x UniTo)",
-          sdgs: "SDG 3, 4, 9",
-          projLink: "progetto.html?proj=bright#tab-budget",
-          projects: [
-            `<strong>BRIGHT (Dip. Psicologia — Concluso al 221%):</strong> Co-finanziato l'acquisto di 2 cuffie fNIRS ergonomiche e 2 optodi <em lang="en">short-channels</em> per la riabilitazione cognitiva.`,
-            `<strong>MILK-ACT (VIRMOLAB Medicina — Attivo all'88%):</strong> Sostegno all'acquisto dei kit antivirali per la Banca del Latte Umano Donato di Torino.`
-          ]
+          it: {
+            title: "Alpine BioTech & Digital Solutions — Scheda Impatto CSR / ESG",
+            desc: "Rendicontazione certificata dei contributi CSR donati da Alpine BioTech a favore dei laboratori dell'Università degli Studi di Torino (Bilancio di Sostenibilità 2026).",
+            amount: "15.000 €",
+            leverage: "+15.000 € (2x UniTo)",
+            sdgs: "SDG 3, 4, 9",
+            projLink: "progetto.html?proj=bright#tab-aggiornamenti",
+            projects: [
+              `<strong>BRIGHT (Dip. Psicologia — Concluso al 221%):</strong> Co-finanziato l'acquisto di 2 cuffie fNIRS ergonomiche e 2 optodi <em lang="en">short-channels</em> per la riabilitazione cognitiva.`,
+              `<strong>MILK-ACT (VIRMOLAB Medicina — Attivo all'88%):</strong> Sostegno all'acquisto dei kit antivirali per la Banca del Latte Umano Donato di Torino.`
+            ]
+          },
+          en: {
+            title: "Alpine BioTech & Digital Solutions — Corporate ESG Report",
+            desc: "Certified report of corporate CSR donations made by Alpine BioTech to University of Turin research laboratories (2026 Sustainability Report).",
+            amount: "€15,000",
+            leverage: "+€15,000 (2x UniTo)",
+            sdgs: "SDG 3, 4, 9",
+            projLink: "progetto.html?proj=bright#tab-aggiornamenti",
+            projects: [
+              `<strong>BRIGHT (Dept. of Psychology — Completed at 221%):</strong> Co-funded the purchase of 2 ergonomic fNIRS headsets and 2 <em>short-channels</em> optodes for cognitive rehabilitation.`,
+              `<strong>MILK-ACT (VIRMOLAB Medicine — Active at 88%):</strong> Supported the purchase of antiviral testing kits for Turin's Human Donor Milk Bank.`
+            ]
+          }
         },
         sanpaolo: {
-          title: "Fondazione Compagnia di San Paolo — Scheda Impatto Filantropico",
-          desc: "Partnership strategica pluriennale a sostegno della ricerca scientifica, della salute pubblica e dell'inclusione sociale dell'Università di Torino.",
-          amount: "35.000 €",
-          leverage: "+30.000 € (UniTo)",
-          sdgs: "SDG 3, 4, 10, 11",
-          projLink: "progetto.html?proj=milk-act#main-content",
-          projects: [
-            `<strong>MILK-ACT (Scienze Cliniche e Biologiche):</strong> Sostegno alla ricerca neonatale e alla divulgazione sanitaria per le famiglie.`,
-            `<strong>SpeechMatE (Dip. Matematica):</strong> Supporto allo sviluppo di tecnologie assistive vocali contro le barriere motorie.`
-          ]
+          it: {
+            title: "Fondazione Compagnia di San Paolo — Scheda Impatto Filantropico",
+            desc: "Partnership strategica pluriennale a sostegno della ricerca scientifica, della salute pubblica e dell'inclusione sociale dell'Università di Torino.",
+            amount: "35.000 €",
+            leverage: "+30.000 € (UniTo)",
+            sdgs: "SDG 3, 4, 10, 11",
+            projLink: "progetto.html?proj=milk-act#main-content",
+            projects: [
+              `<strong>MILK-ACT (Scienze Cliniche e Biologiche):</strong> Sostegno alla ricerca neonatale e alla divulgazione sanitaria per le famiglie.`,
+              `<strong>SpeechMatE (Dip. Matematica):</strong> Supporto allo sviluppo di tecnologie assistive vocali contro le barriere motorie.`
+            ]
+          },
+          en: {
+            title: "Fondazione Compagnia di San Paolo — Philanthropic Impact Report",
+            desc: "Multi-year strategic partnership supporting scientific research, public health, and social inclusion at the University of Turin.",
+            amount: "€35,000",
+            leverage: "+€30,000 (UniTo)",
+            sdgs: "SDG 3, 4, 10, 11",
+            projLink: "progetto.html?proj=milk-act#main-content",
+            projects: [
+              `<strong>MILK-ACT (Clinical & Biological Sciences):</strong> Supporting neonatal research and public health outreach for families.`,
+              `<strong>SpeechMatE (Dept. of Mathematics):</strong> Supporting voice-driven assistive software to remove motor accessibility barriers.`
+            ]
+          }
         },
         crt: {
-          title: "Fondazione CRT — Scheda Impatto Ricerca & Territorio",
-          desc: "Cofinanziamento a favore dell'innovazione tecnologica, della sostenibilità agroalimentare e della didattica 4.0 in Piemonte.",
-          amount: "30.000 €",
-          leverage: "+20.000 € (UniTo)",
-          sdgs: "SDG 2, 4, 12, 15",
-          projLink: "progetto.html?proj=bright#tab-aggiornamenti",
-          projects: [
-            `<strong>CultMeat (Scienze Veterinarie — Concluso al 620%):</strong> Sostegno alla prima ricerca italiana sull'agricoltura cellulare sostenibile.`,
-            `<strong>Virtual Vet Lab (Didattica 4.0 — Concluso al 210%):</strong> Acquisizione visori VR 3D per la formazione medico-veterinaria.`
-          ]
+          it: {
+            title: "Fondazione CRT — Scheda Impatto Ricerca & Territorio",
+            desc: "Cofinanziamento a favore dell'innovazione tecnologica, della sostenibilità agroalimentare e della didattica 4.0 in Piemonte.",
+            amount: "30.000 €",
+            leverage: "+20.000 € (UniTo)",
+            sdgs: "SDG 2, 4, 12, 15",
+            projLink: "progetto.html?proj=bright#tab-aggiornamenti",
+            projects: [
+              `<strong>CultMeat (Scienze Veterinarie — Concluso al 620%):</strong> Sostegno alla prima ricerca italiana sull'agricoltura cellulare sostenibile.`,
+              `<strong>Virtual Vet Lab (Didattica 4.0 — Concluso al 210%):</strong> Acquisizione visori VR 3D per la formazione medico-veterinaria.`
+            ]
+          },
+          en: {
+            title: "Fondazione CRT — Research & Territory Impact Report",
+            desc: "Co-funding supporting technological innovation, agri-food sustainability, and Education 4.0 across Piedmont.",
+            amount: "€30,000",
+            leverage: "+€20,000 (UniTo)",
+            sdgs: "SDG 2, 4, 12, 15",
+            projLink: "progetto.html?proj=bright#tab-aggiornamenti",
+            projects: [
+              `<strong>CultMeat (Veterinary Sciences — Completed at 620%):</strong> Supporting Italy's first university research on sustainable cellular agriculture.`,
+              `<strong>Virtual Vet Lab (Education 4.0 — Completed at 210%):</strong> Acquisition of 3D VR headsets for veterinary medical training.`
+            ]
+          }
+        },
+        unito: {
+          it: {
+            title: "Università degli Studi di Torino — Report Fondo Match-Funding",
+            desc: "Cofinanziamento istituzionale erogato dall'Ateneo a raddoppio delle donazioni della community (fino a 10.000 € per campagna).",
+            amount: "180.000 €+",
+            leverage: "Raddoppio 2x (100%)",
+            sdgs: "SDG 3, 4, 9, 13",
+            projLink: "catalogo.html#catalog-projects-grid",
+            projects: [
+              `<strong>24 / 24 Campagne Finanziate (I–IV Edizione):</strong> 100% di tasso di successo grazie al cofinanziamento d'Ateneo e al supporto del Campaign Manager.`
+            ]
+          },
+          en: {
+            title: "University of Turin (UniTo) — Match-Funding Impact Report",
+            desc: "Institutional co-funding granted by the University to double community donations (up to €10,000 per campaign).",
+            amount: "€180,000+",
+            leverage: "2x Doubling (100%)",
+            sdgs: "SDG 3, 4, 9, 13",
+            projLink: "catalogo.html#catalog-projects-grid",
+            projects: [
+              `<strong>24 / 24 Funded Campaigns (Editions I–IV):</strong> 100% success rate powered by University match-funding and Campaign Manager coaching.`
+            ]
+          }
         }
       };
 
       const csrModal = document.getElementById('partner-csr-modal');
       const closeCsrBtn = document.getElementById('close-csr-modal-btn');
+      let currentPartnerKey = null;
 
-      function openPartnerModal(key, triggerEl) {
-        lastPartnerTrigger = triggerEl || document.activeElement;
-        const d = PARTNER_MODAL_DB[key] || {
+      function populatePartnerModal(key) {
+        const lang = sessionStorage.getItem('unito_lang') || 'it';
+        const isEn = lang === 'en';
+        const entry = PARTNER_MODAL_DB[key];
+        const d = entry ? (isEn ? entry.en : entry.it) : (isEn ? {
+          title: "Accredited Partner Institution — UniTo Funds TOgether Network",
+          desc: "Official partner institution accredited by the Research & Third Mission Directorate of the University of Turin.",
+          amount: "€10,000+",
+          leverage: "Active (2x UniTo)",
+          sdgs: "SDG 4, 9, 17",
+          projLink: "catalogo.html",
+          projects: [
+            `<strong>Funds TOgether 4th Edition Campaigns:</strong> Territorial outreach, institutional patronage, and co-funding for University research.`
+          ]
+        } : {
           title: "Ente Partner Accreditato — Rete Funds TOgether UniTo",
           desc: "Ente partner ufficiale accreditato presso la Direzione Ricerca e Terza Missione dell'Università degli Studi di Torino.",
           amount: "10.000 €+",
@@ -1267,7 +1419,7 @@
           projects: [
             `<strong>Campagne Funds TOgether IV Edizione:</strong> Supporto alla diffusione territoriale, patrocinio istituzionale e cofinanziamento delle ricerche d'Ateneo.`
           ]
-        };
+        });
 
         document.getElementById('csr-modal-title').textContent = d.title;
         document.getElementById('csr-modal-desc').textContent = d.desc;
@@ -1276,6 +1428,12 @@
         document.getElementById('csr-modal-sdgs').textContent = d.sdgs;
         document.getElementById('csr-modal-proj-link').href = d.projLink;
         document.getElementById('csr-modal-projects').innerHTML = d.projects.map(p => `<li>${p}</li>`).join('');
+      }
+
+      function openPartnerModal(key, triggerEl) {
+        lastPartnerTrigger = triggerEl || document.activeElement;
+        currentPartnerKey = key;
+        populatePartnerModal(key);
         csrModal.classList.add('open');
         if (closeCsrBtn) closeCsrBtn.focus();
       }
@@ -1296,6 +1454,15 @@
       if (closeCsrBtn) {
         closeCsrBtn.addEventListener('click', closePartnerModal);
       }
+
+      document.addEventListener("unito:langchange", () => {
+        if (lastAutoClearedQuery) {
+          showAutoNotice(lastAutoClearedQuery);
+        }
+        if (currentPartnerKey && csrModal && csrModal.classList.contains("open")) {
+          populatePartnerModal(currentPartnerKey);
+        }
+      });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && csrModal.classList.contains('open')) {
