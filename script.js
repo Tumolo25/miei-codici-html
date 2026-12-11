@@ -480,6 +480,7 @@ function initCatalogPage() {
     sort: params.get('sort') || sessionStorage.getItem('unito_sort') || 'goal',
     query: params.get('q') !== null ? params.get('q') : (sessionStorage.getItem('unito_cat_query') || '')
   };
+  let lastAutoClearedQuery = '';
 
   function updateCatalogUI() {
     sessionStorage.setItem('unito_cat_filter', state.cat);
@@ -562,6 +563,7 @@ function initCatalogPage() {
 
   function showAutoClearNotice(oldQuery) {
     if (!autoNoticeEl) return;
+    lastAutoClearedQuery = oldQuery;
     const lang = sessionStorage.getItem('unito_lang') || 'it';
     autoNoticeEl.textContent = lang === 'en'
       ? `ℹ️ Search "${oldQuery}" was automatically cleared so you can view projects in the selected filter.`
@@ -570,11 +572,19 @@ function initCatalogPage() {
   }
 
   function hideAutoClearNotice() {
+    lastAutoClearedQuery = '';
     if (autoNoticeEl) {
       autoNoticeEl.style.display = 'none';
       autoNoticeEl.textContent = '';
     }
   }
+
+  document.addEventListener('unito:langchange', () => {
+    if (lastAutoClearedQuery) {
+      showAutoClearNotice(lastAutoClearedQuery);
+    }
+    updateCatalogUI();
+  });
 
   function wouldHaveZeroResults(nextCat, nextStatus, nextQuery) {
     return cards.filter(card => {
@@ -836,9 +846,16 @@ function initProjectPage() {
       const customInput = document.getElementById('custom-donation-input');
       if (!customInput || customInput.disabled) return false;
       const val = Math.max(5, Number(customInput.value) || 25);
+      const curProj = sessionStorage.getItem('unito_current_proj') || initialProj;
+      const lang = sessionStorage.getItem('unito_lang') || 'it';
       sessionStorage.setItem('unito_checkout_amount', val);
-      sessionStorage.setItem('unito_checkout_reward', 'Contributo Libero ("Fai tu") — Attestato Ufficiale UniTo');
-      window.location.href = `checkout.html?amount=${val}`;
+      sessionStorage.setItem(
+        'unito_checkout_reward',
+        lang === 'en'
+          ? 'Custom Pledge — Official UniTo Donation Certificate'
+          : 'Contributo Libero ("Fai tu") — Attestato Ufficiale UniTo'
+      );
+      window.location.href = `checkout.html?proj=${encodeURIComponent(curProj)}&amount=${val}`;
     });
   }
 
@@ -847,9 +864,10 @@ function initProjectPage() {
       if (card.classList.contains('disabled')) return;
       const amt = card.getAttribute('data-amount');
       const title = card.getAttribute('data-reward-title');
+      const curProj = sessionStorage.getItem('unito_current_proj') || initialProj;
       sessionStorage.setItem('unito_checkout_amount', amt);
       sessionStorage.setItem('unito_checkout_reward', title);
-      window.location.href = `checkout.html?amount=${amt}`;
+      window.location.href = `checkout.html?proj=${encodeURIComponent(curProj)}&amount=${amt}`;
     });
   });
 
@@ -975,13 +993,44 @@ function initCheckoutPage() {
     return true;
   }
 
+  const submitHint = document.getElementById('chk-submit-hint');
+  const anonGroup = anonCheck ? anonCheck.closest('.anon-box-group') : null;
+
+  function syncAnonVisual() {
+    if (anonGroup && anonCheck) {
+      anonGroup.classList.toggle('is-checked', anonCheck.checked);
+    }
+  }
+
   function checkOverallValidity() {
     updateSummaryTotal();
+    const lang = sessionStorage.getItem('unito_lang') || 'it';
+    const isEn = lang === 'en';
     const isAmtOk = Number(amountInput.value) >= 5;
     const isNameOk = nameInput.value.trim().length >= 3 && nameInput.value.trim().includes(' ');
     const isEmailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim());
     const isPrivOk = privacyCheck.checked;
-    submitBtn.disabled = !(isAmtOk && isNameOk && isEmailOk && isPrivOk);
+    const allOk = isAmtOk && isNameOk && isEmailOk && isPrivOk;
+    submitBtn.disabled = !allOk;
+
+    if (submitHint) {
+      if (allOk) {
+        submitHint.className = 'checkout-submit-hint ready';
+        submitHint.textContent = isEn
+          ? '✓ All required fields are valid: you can confirm your donation now.'
+          : '✓ Tutti i campi obbligatori sono completi: puoi confermare la donazione.';
+      } else {
+        const missing = [];
+        if (!isAmtOk) missing.push(isEn ? 'Valid amount (min. €5)' : 'Importo valido (min. 5 €)');
+        if (!isNameOk) missing.push(isEn ? 'First & Last Name' : 'Nome e Cognome');
+        if (!isEmailOk) missing.push(isEn ? 'Valid email' : 'Email valida');
+        if (!isPrivOk) missing.push(isEn ? 'Privacy consent' : 'Consenso Privacy');
+        submitHint.className = 'checkout-submit-hint';
+        submitHint.textContent = isEn
+          ? `To enable confirmation, complete: ${missing.join(' • ')}.`
+          : `Per abilitare la conferma, completa: ${missing.join(' • ')}.`;
+      }
+    }
   }
 
   amountInput.addEventListener('input', () => { validateAmount(); checkOverallValidity(); });
@@ -990,23 +1039,37 @@ function initCheckoutPage() {
   nameInput.addEventListener('blur', validateName);
   emailInput.addEventListener('blur', validateEmail);
   privacyCheck.addEventListener('change', checkOverallValidity);
+  if (anonCheck) {
+    anonCheck.addEventListener('change', syncAnonVisual);
+    syncAnonVisual();
+  }
+
+  document.addEventListener('unito:langchange', () => {
+    if (amountInput.value) validateAmount();
+    if (nameInput.value.trim()) validateName();
+    if (emailInput.value.trim()) validateEmail();
+    checkOverallValidity();
+  });
 
   checkoutForm.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validateAmount() || !validateName() || !validateEmail() || !privacyCheck.checked) return;
 
+    const lang = sessionStorage.getItem('unito_lang') || 'it';
     document.getElementById('checkout-main-grid').style.display = 'none';
     const receiptBox = document.getElementById('checkout-receipt-box');
     receiptBox.style.display = 'block';
     document.getElementById('receipt-donor-name').textContent = anonCheck.checked
-      ? `${nameInput.value} (Visibile pubblicamente come: Donatore Anonimo)`
+      ? (lang === 'en'
+          ? `${nameInput.value} (Displayed publicly as: Anonymous Backer)`
+          : `${nameInput.value} (Visibile pubblicamente come: Donatore Anonimo)`)
       : nameInput.value;
     document.getElementById('receipt-donor-email').textContent = emailInput.value;
     document.getElementById('receipt-amount').textContent = `${Number(amountInput.value).toFixed(2).replace('.', ',')} €`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  updateSummaryTotal();
+  checkOverallValidity();
 }
 
 /* --------------------------------------------------------------------------
@@ -1036,7 +1099,8 @@ function initProponiPage() {
   if (propForm) {
     propForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (e.defaultPrevented && document.getElementById('prop-submit-btn')?.disabled) return;
+      const btn = document.getElementById('prop-submit-btn');
+      if (btn && btn.disabled) return;
       propForm.style.display = 'none';
       const successBox = document.getElementById('proponi-success-box');
       if (successBox) successBox.style.display = 'block';
