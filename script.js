@@ -66,6 +66,9 @@ function applyLanguage(lang) {
     privIt.style.display = lang === 'en' ? 'none' : 'block';
     privEn.style.display = lang === 'en' ? 'block' : 'none';
   }
+
+  // Notifica le pagine con contenuti dinamici JS (progetto.html, partner.html, proponi.html, catalogo.html)
+  document.dispatchEvent(new CustomEvent('unito:langchange', { detail: { lang } }));
 }
 
 /* --------------------------------------------------------------------------
@@ -548,17 +551,74 @@ function initCatalogPage() {
     }
   }
 
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  const autoNoticeEl = document.getElementById('catalog-auto-notice');
+
+  function syncClearSearchBtn() {
+    if (clearSearchBtn) {
+      clearSearchBtn.style.display = state.query ? 'inline-flex' : 'none';
+    }
+  }
+
+  function showAutoClearNotice(oldQuery) {
+    if (!autoNoticeEl) return;
+    const lang = sessionStorage.getItem('unito_lang') || 'it';
+    autoNoticeEl.textContent = lang === 'en'
+      ? `ℹ️ Search "${oldQuery}" was automatically cleared so you can view projects in the selected filter.`
+      : `ℹ️ La ricerca "${oldQuery}" è stata azzerata automaticamente per mostrare i progetti del filtro selezionato.`;
+    autoNoticeEl.style.display = 'block';
+  }
+
+  function hideAutoClearNotice() {
+    if (autoNoticeEl) {
+      autoNoticeEl.style.display = 'none';
+      autoNoticeEl.textContent = '';
+    }
+  }
+
+  function wouldHaveZeroResults(nextCat, nextStatus, nextQuery) {
+    return cards.filter(card => {
+      const cCat = card.getAttribute('data-cat');
+      const cStatus = card.getAttribute('data-status');
+      const cText = card.textContent.toLowerCase();
+      const matchCat = nextCat === 'all' || cCat === nextCat;
+      const matchStatus = nextStatus === 'all' || cStatus === nextStatus;
+      const matchQuery = !nextQuery || cText.includes(nextQuery.toLowerCase());
+      return matchCat && matchStatus && matchQuery;
+    }).length === 0;
+  }
+
   catButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      state.cat = btn.getAttribute('data-filter-cat');
+      const nextCat = btn.getAttribute('data-filter-cat');
+      state.cat = nextCat;
+      if (state.query && wouldHaveZeroResults(state.cat, state.status, state.query)) {
+        const cleared = state.query;
+        state.query = '';
+        if (searchInput) searchInput.value = '';
+        showAutoClearNotice(cleared);
+      } else {
+        hideAutoClearNotice();
+      }
       updateCatalogUI();
+      syncClearSearchBtn();
     });
   });
 
   statusButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      state.status = btn.getAttribute('data-filter-status');
+      const nextStatus = btn.getAttribute('data-filter-status');
+      state.status = nextStatus;
+      if (state.query && wouldHaveZeroResults(state.cat, state.status, state.query)) {
+        const cleared = state.query;
+        state.query = '';
+        if (searchInput) searchInput.value = '';
+        showAutoClearNotice(cleared);
+      } else {
+        hideAutoClearNotice();
+      }
       updateCatalogUI();
+      syncClearSearchBtn();
     });
   });
 
@@ -572,20 +632,38 @@ function initCatalogPage() {
   if (searchInput) {
     searchInput.addEventListener('input', () => {
       state.query = searchInput.value.trim();
+      hideAutoClearNotice();
       updateCatalogUI();
+      syncClearSearchBtn();
+    });
+  }
+
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener('click', () => {
+      state.query = '';
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      hideAutoClearNotice();
+      updateCatalogUI();
+      syncClearSearchBtn();
     });
   }
 
   function resetAllFilters() {
     state = { cat: 'all', status: 'all', sort: 'goal', query: '' };
     if (searchInput) searchInput.value = '';
+    hideAutoClearNotice();
     updateCatalogUI();
+    syncClearSearchBtn();
   }
 
   if (resetBtn) resetBtn.addEventListener('click', resetAllFilters);
   if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
 
   updateCatalogUI();
+  syncClearSearchBtn();
 }
 
 /* --------------------------------------------------------------------------
@@ -648,44 +726,63 @@ function initProjectPage() {
     const customBtn = document.getElementById('custom-donation-btn');
     const rewardCards = document.querySelectorAll('.reward-option');
 
+    const lang = sessionStorage.getItem('unito_lang') || 'it';
+    const isEn = lang === 'en';
+
     if (projKey === 'speechmate') {
-      titleEl.textContent = 'SpeechMatE: Matematica Vocale Accessibile per Studenti con Disabilità Motorie';
-      deptEl.textContent = 'Responsabile Scientifico: Prof.ssa Sofia Polin — Dipartimento di Matematica "Giuseppe Peano" UniTo';
+      titleEl.textContent = isEn
+        ? 'SpeechMatE: Accessible Voice-Driven Mathematics for Students with Motor Disabilities'
+        : 'SpeechMatE: Matematica Vocale Accessibile per Studenti con Disabilità Motorie';
+      deptEl.textContent = isEn
+        ? 'Principal Investigator: Prof. Sofia Polin — Dept. of Mathematics "Giuseppe Peano" UniTo'
+        : 'Responsabile Scientifico: Prof.ssa Sofia Polin — Dipartimento di Matematica "Giuseppe Peano" UniTo';
       breadcrumbEl.textContent = 'SpeechMatE';
       raisedEl.textContent = '8.450 €';
-      goalEl.textContent = 'raccolti su 10.000 € (5.000 € Community + 5.000 € Raddoppio UniTo)';
-      donorsEl.textContent = '👥 142 sostenitori';
-      daysEl.textContent = '⏳ 19 giorni al termine';
+      goalEl.textContent = isEn
+        ? 'raised of €10,000 (€5,000 Community + €5,000 UniTo Match-Funding)'
+        : 'raccolti su 10.000 € (5.000 € Community + 5.000 € Raddoppio UniTo)';
+      donorsEl.textContent = isEn ? '👥 142 backers' : '👥 142 sostenitori';
+      daysEl.textContent = isEn ? '⏳ 19 days left' : '⏳ 19 giorni al termine';
     } else if (projKey === 'bright') {
       titleEl.textContent = 'BRIGHT: Brain Research in Interactive Gaming & Human Technology';
-      deptEl.textContent = 'Gruppo Neuroscienze Cognitive — Dipartimento di Psicologia UniTo';
-      breadcrumbEl.textContent = 'BRIGHT (Campagna Conclusa)';
+      deptEl.textContent = isEn
+        ? 'Cognitive Neuroscience Group — Department of Psychology UniTo'
+        : 'Gruppo Neuroscienze Cognitive — Dipartimento di Psicologia UniTo';
+      breadcrumbEl.textContent = isEn ? 'BRIGHT (Completed Campaign)' : 'BRIGHT (Campagna Conclusa)';
       raisedEl.textContent = '22.182 €';
-      goalEl.textContent = 'raccolti su 10.000 € (Obiettivo Raggiunto al 221% + Cofinanziamento UniTo)';
-      donorsEl.textContent = '👥 111 sostenitori';
-      daysEl.textContent = '🔒 Campagna Conclusa';
+      goalEl.textContent = isEn
+        ? 'raised of €10,000 (221% Goal Reached + UniTo Match-Funding)'
+        : 'raccolti su 10.000 € (Obiettivo Raggiunto al 221% + Cofinanziamento UniTo)';
+      donorsEl.textContent = isEn ? '👥 111 backers' : '👥 111 sostenitori';
+      daysEl.textContent = isEn ? '🔒 Campaign Completed' : '🔒 Campagna Conclusa';
     } else {
-      titleEl.textContent = 'MILK-ACT: Proteggere i più piccoli dai virus di domani attraverso il latte materno';
-      deptEl.textContent = 'Responsabile Scientifico: Prof.ssa Valeria Rossi — VIRMOLAB Dip. Scienze Cliniche e Biologiche UniTo';
+      titleEl.textContent = isEn
+        ? "MILK-ACT: Protecting Premature Newborns from Tomorrow's Viruses Through Human Milk"
+        : 'MILK-ACT: Proteggere i più piccoli dai virus di domani attraverso il latte materno';
+      deptEl.textContent = isEn
+        ? 'Principal Investigator: Prof. Valeria Rossi — VIRMOLAB Dept. of Clinical & Biological Sciences UniTo'
+        : 'Responsabile Scientifico: Prof.ssa Valeria Rossi — VIRMOLAB Dip. Scienze Cliniche e Biologiche UniTo';
       breadcrumbEl.textContent = 'MILK-ACT';
       raisedEl.textContent = '14.200 €';
-      goalEl.textContent = 'raccolti su 16.000 € (8.000 € Community + 8.000 € Raddoppio UniTo)';
-      donorsEl.textContent = '👥 198 sostenitori';
-      daysEl.textContent = '⏳ Scade il 17/11/2026';
+      goalEl.textContent = isEn
+        ? 'raised of €16,000 (€8,000 Community + €8,000 UniTo Match-Funding)'
+        : 'raccolti su 16.000 € (8.000 € Community + 8.000 € Raddoppio UniTo)';
+      donorsEl.textContent = isEn ? '👥 198 backers' : '👥 198 sostenitori';
+      daysEl.textContent = isEn ? '⏳ Ends 17/11/2026' : '⏳ Scade il 17/11/2026';
     }
 
     if (isClosed) {
       statusBadge.className = 'badge badge-closed';
-      statusBadge.textContent = '🔒 Campagna Conclusa — Raccolta Chiusa';
+      statusBadge.textContent = isEn ? '🔒 Campaign Completed — Funding Closed' : '🔒 Campagna Conclusa — Raccolta Chiusa';
       barFill.classList.add('closed');
       if (closedAlert) closedAlert.style.display = 'block';
       customInput.disabled = true;
       customInput.setAttribute('disabled', 'disabled');
       customInput.value = '';
-      customInput.placeholder = 'Raccolta fondi terminata';
+      customInput.placeholder = isEn ? 'Fundraising ended' : 'Raccolta fondi terminata';
       customBtn.disabled = true;
       customBtn.setAttribute('disabled', 'disabled');
-      customBtn.textContent = '🔒 Campagna Conclusa';
+      customBtn.textContent = isEn ? '🔒 Campaign Completed' : '🔒 Campagna Conclusa';
       rewardCards.forEach(card => {
         card.classList.add('disabled');
         card.classList.remove('selected');
@@ -693,21 +790,21 @@ function initProjectPage() {
         if (btn) {
           btn.disabled = true;
           btn.setAttribute('disabled', 'disabled');
-          btn.textContent = '🔒 Non selezionabile (Progetto Concluso)';
+          btn.textContent = isEn ? '🔒 Not selectable (Campaign Completed)' : '🔒 Non selezionabile (Progetto Concluso)';
         }
       });
     } else {
       statusBadge.className = 'badge badge-active';
-      statusBadge.textContent = '● Campagna Attiva — Sostenibile Ora';
+      statusBadge.textContent = isEn ? '● Active Campaign — Open for Support' : '● Campagna Attiva — Sostenibile Ora';
       barFill.classList.remove('closed');
       if (closedAlert) closedAlert.style.display = 'none';
       customInput.disabled = false;
       customInput.removeAttribute('disabled');
       if (!customInput.value) customInput.value = '25';
-      customInput.placeholder = 'Importo € (min. 5€)';
+      customInput.placeholder = isEn ? 'Amount € (min. €5)' : 'Importo € (min. 5€)';
       customBtn.disabled = false;
       customBtn.removeAttribute('disabled');
-      customBtn.textContent = 'Dona Ora →';
+      customBtn.textContent = isEn ? 'Donate Now →' : 'Dona Ora →';
       rewardCards.forEach(card => {
         card.classList.remove('disabled');
         const btn = card.querySelector('button');
@@ -715,11 +812,16 @@ function initProjectPage() {
           btn.disabled = false;
           btn.removeAttribute('disabled');
           const amt = card.getAttribute('data-amount');
-          btn.textContent = `Scegli questa ricompensa (${amt} €) →`;
+          btn.textContent = isEn ? `Select this reward (€${amt}) →` : `Scegli questa ricompensa (${amt} €) →`;
         }
       });
     }
   }
+
+  document.addEventListener('unito:langchange', () => {
+    const cur = sessionStorage.getItem('unito_current_proj') || initialProj;
+    renderProjectState(cur);
+  });
 
   switcherBtns.forEach(btn => {
     btn.addEventListener('click', () => {
