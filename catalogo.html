@@ -295,6 +295,10 @@
                    placeholder="Digita titolo, parola chiave o dipartimento (es. MILK-ACT, latte, fNIRS, veterinaria)..."
                    data-placeholder-it="Digita titolo, parola chiave o dipartimento (es. MILK-ACT, latte, fNIRS, veterinaria)..."
                    data-placeholder-en="Type title, keyword or department (e.g. MILK-ACT, milk, fNIRS, veterinary)...">
+            <button type="button" id="clear-search-btn" class="btn btn-clear-search" style="display:none;"
+                    data-it="✕ Cancella ricerca" data-en="✕ Clear search">
+              ✕ Cancella ricerca
+            </button>
             <button type="button" id="reset-filters-btn" class="btn btn-outline"
                     data-it="↺ Azzera Filtri" data-en="↺ Reset Filters">
               ↺ Azzera Filtri
@@ -330,6 +334,9 @@
           <span data-it="di 9 progetti UniTo" data-en="of 9 UniTo projects">di 9 progetti UniTo</span>
         </div>
       </div>
+
+      <!-- NOTIFICA AUTOMATICA AZZERAMENTO RICERCA VUOTA AL CAMBIO CATEGORIA (Re-design P6) -->
+      <div id="catalog-auto-notice" class="catalog-auto-notice" style="display:none;" role="status" aria-live="polite"></div>
 
       <!-- EMPTY STATE CON ICONA E PAROLE CHIAVE SUGGERITE -->
       <div id="catalog-empty-state" class="empty-state-box" style="display:none;" role="status" aria-live="polite">
@@ -961,7 +968,7 @@
         });
       });
 
-      document.querySelectorAll('[data-filter-cat], [data-filter-status], #reset-filters-btn, #empty-reset-btn, .lang-btn').forEach(el => {
+      document.querySelectorAll('[data-filter-cat], [data-filter-status], #clear-search-btn, #reset-filters-btn, #empty-reset-btn, .lang-btn').forEach(el => {
         el.addEventListener('click', () => setTimeout(updateStatusSummary, 20));
       });
       if (searchInput) {
