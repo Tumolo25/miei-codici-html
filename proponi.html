@@ -10,8 +10,8 @@
   <meta property="og:title" content="Come Funziona &amp; Proponi un Progetto | UniTo Crowd — Funds TOgether">
   <meta property="og:description" content="Scopri le 4 fasi del bando Funds TOgether, i pacchetti di supporto gratuiti per i Dipartimenti UniTo, simula il raddoppio fondi e invia la tua pre-candidatura.">
   <meta property="og:url" content="https://tumolo25.github.io/miei-codici-html/proponi.html">
-  <meta property="og:updated_time" content="2026-11-16T09:00:00Z">
-  <meta property="article:modified_time" content="2026-11-16T09:00:00Z">
+  <meta property="og:updated_time" content="2026-12-11T10:00:00Z">
+  <meta property="article:modified_time" content="2026-12-11T10:00:00Z">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -23,7 +23,7 @@
         "url": "https://tumolo25.github.io/miei-codici-html/proponi.html",
         "name": "Come Funziona e Proponi un Progetto — UniTo Crowd Funds TOgether",
         "inLanguage": "it-IT",
-        "dateModified": "2026-11-16"
+        "dateModified": "2026-12-11"
       },
       {
         "@type": "FAQPage",
@@ -217,6 +217,19 @@
       line-height: 1.5;
       background-color: #001b2e;
       color: #86efac;
+    }
+    .pkg-sim-jump {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background-color: #002b49;
+      color: #fbbf24;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-decoration: underline;
+    }
+    .pkg-sim-jump:hover {
+      color: #ffffff;
     }
 
     /* Tabella Servizi senza overflow non focalizzabile (risolve AccessibilityChecker scrollable-region-focusable) */
@@ -430,6 +443,70 @@
     .sim-preset-btn:hover {
       background-color: #e2e8f0;
       border-color: #002b49;
+    }
+    .sim-preset-btn.active {
+      background-color: #002b49;
+      color: #ffffff;
+      border-color: #001b2e;
+    }
+    .dept-cost-reminder {
+      background-color: #dcfce7;
+      color: #14532d;
+      border: 1.5px solid #15803d;
+      border-left: 5px solid #14532d;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .dept-cost-reminder strong,
+    .dept-cost-reminder span {
+      background-color: #dcfce7;
+      color: #14532d;
+    }
+    .sim-manual-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.625rem;
+      margin-top: 0.625rem;
+      padding: 0.625rem 0.85rem;
+      background-color: #f8fafc;
+      color: #002b49;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .sim-manual-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.5;
+      background-color: #f8fafc;
+      color: #002b49;
+      margin-bottom: 0 !important;
+    }
+    .sim-number-input {
+      width: 9.5rem !important;
+      max-width: 100%;
+      font-weight: 800;
+      color: #002b49;
+      background-color: #ffffff;
+    }
+    .sim-cap-callout {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #d97706;
+      border-radius: 6px;
+      padding: 0.65rem 0.875rem;
+      margin-top: 0.625rem;
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .sim-cap-callout strong,
+    .sim-cap-callout span {
+      background-color: #fef3c7;
+      color: #92400e;
     }
 
     /* Checklist Interattiva Requisiti Proponenti */
@@ -806,13 +883,16 @@
         <!-- Banner dinamico del pacchetto selezionato -->
         <div id="pkg-dynamic-banner" class="pkg-summary-banner" role="tabpanel" aria-live="polite">
           <div>
-            <span class="badge badge-active" id="pkg-badge" style="margin-bottom:0.375rem;">Fascia Consigliata • Progetti Dipartimentali</span>
+            <span class="badge badge-active" id="pkg-badge" style="margin-bottom:0.375rem;">Fascia Consigliata • Progetti di Ricerca Dipartimentali</span>
             <h3 id="pkg-title" class="pkg-banner-title">
               Pacchetto Standard UniTo (Ideale per budget da 6.000 € a 15.000 €)
             </h3>
             <p id="pkg-desc" class="pkg-banner-desc">
               Include 12 ore di formazione pratica, 3 sessioni individuali da 1 ora con Campaign Manager, revisione completa del pitch e supporto montaggio video.
             </p>
+            <a href="#sim-card-box" id="pkg-sim-link" class="pkg-sim-jump">
+              🧮 Simulatore Match-Funding sincronizzato su 8.000 € ↓
+            </a>
           </div>
           <div class="pkg-cost-box">
             <span class="pkg-cost-label" data-it="Costo a carico del Dipartimento:" data-en="Cost for the Department:">Costo a carico del Dipartimento:</span>
@@ -872,7 +952,7 @@
             <tr>
               <td colspan="2"><strong data-it="Totale Oneri e Commissioni a carico del Dipartimento Proponente" data-en="Total Fees and Charges for the Proposing Department">Totale Oneri e Commissioni a carico del Dipartimento Proponente</strong></td>
               <td data-it="Intero Ciclo (2–3 Mesi)" data-en="Full Cycle (2–3 Months)">Intero Ciclo (2–3 Mesi)</td>
-              <td><strong>0,00 € (100% Coperto da UniTo)</strong></td>
+              <td><strong data-it="0,00 € (100% Coperto da UniTo)" data-en="€0.00 (100% Covered by UniTo)">0,00 € (100% Coperto da UniTo)</strong></td>
             </tr>
           </tfoot>
         </table>
@@ -887,7 +967,7 @@
           <!-- COLONNA SINISTRA: SIMULATORE GRAFICO DEL RADDOPPIO UNITO + CHECKLIST REQUISITI + FAQ -->
           <div>
             <!-- Card 1: Simulatore Interattivo con Barra Grafica Dual-Color -->
-            <div class="sidebar-card" style="margin-bottom:1.5rem;">
+            <div id="sim-card-box" class="sidebar-card" style="margin-bottom:1.5rem; scroll-margin-top:6rem;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
                 <span class="badge badge-active"><span aria-hidden="true">🧮</span> <span data-it="Calcolatore Interattivo Match-Funding" data-en="Interactive Match-Funding Calculator">Calcolatore Interattivo Match-Funding</span></span>
                 <span style="font-size:0.8rem; color:#334155; font-weight:700;" data-it="Tetto max Ateneo: 10.000 €" data-en="Max University cap: €10,000">Tetto max Ateneo: 10.000 €</span>
@@ -898,10 +978,19 @@
                 Simula il Budget e la Quota di Raddoppio UniTo
               </h2>
               <p class="sim-card-sub"
-                 data-it="Seleziona il budget complessivo del tuo progetto: l'Università copre il 50% a fondo perduto fino a un massimo di 10.000 €."
-                 data-en="Select your total project budget: the University covers 50% as a grant up to a maximum of €10,000.">
-                Seleziona il budget complessivo del tuo progetto: l'Università copre il 50% a fondo perduto fino a un massimo di 10.000 €.
+                 data-it="Seleziona o digita il budget complessivo del tuo progetto: l'Università copre il 50% a fondo perduto fino a un massimo di 10.000 €."
+                 data-en="Select or type your total project budget: the University covers 50% as a grant up to a maximum of €10,000.">
+                Seleziona o digita il budget complessivo del tuo progetto: l'Università copre il 50% a fondo perduto fino a un massimo di 10.000 €.
               </p>
+
+              <!-- Riepilogo costo 0,00 € sempre visibile anche vicino al simulatore (Re-design P3) -->
+              <div class="dept-cost-reminder">
+                <strong data-it="💰 Costo per il Dipartimento: 0,00 €" data-en="💰 Cost for the Department: €0.00">💰 Costo per il Dipartimento: 0,00 €</strong>
+                <span data-it=" — Formazione (12h), Campaign Manager e piattaforma sono interamente coperti dalla convenzione UniTo."
+                      data-en=" — Training (12h), Campaign Manager, and platform fees are 100% covered by the UniTo agreement.">
+                  — Formazione (12h), Campaign Manager e piattaforma sono interamente coperti dalla convenzione UniTo.
+                </span>
+              </div>
 
               <div class="form-group" style="margin-bottom:0.625rem;">
                 <label for="match-budget-slider" class="slider-label-row">
@@ -909,23 +998,34 @@
                   <strong id="slider-live-label" class="slider-live-val">8.000 €</strong>
                 </label>
                 <!-- Rimosso aria-valuemin/aria-valuemax per conformità W3C Nu Html Checker -->
-                <input type="range" id="match-budget-slider" min="4000" max="25000" step="1000" value="8000"
+                <input type="range" id="match-budget-slider" min="4000" max="25000" step="500" value="8000"
                        class="range-slider-input">
                 <div class="slider-scale-row">
                   <span>Min: 4.000 €</span>
                   <span>8.000 € (Standard)</span>
-                  <span>16.000 € (Avanzata)</span>
+                  <span data-it="16.000 € (Avanzata)" data-en="€16,000 (Advanced)">16.000 € (Avanzata)</span>
                   <span>Max: 25.000 €</span>
+                </div>
+
+                <!-- Input numerico diretto sincronizzato bidirezionalmente con lo slider (Re-design P4) -->
+                <div class="sim-manual-row">
+                  <label for="match-budget-number" class="sim-manual-label"
+                         data-it="Oppure digita l'importo preciso in € (4.000 – 25.000):"
+                         data-en="Or type the exact amount in € (4,000 – 25,000):">
+                    Oppure digita l'importo preciso in € (4.000 – 25.000):
+                  </label>
+                  <input type="number" id="match-budget-number" name="sim_budget" autocomplete="off"
+                         min="4000" max="25000" step="500" value="8000" class="form-input sim-number-input">
                 </div>
 
                 <!-- Pulsanti a clic singolo alternativi allo slider (WCAG 2.2 - 2.5.7 Dragging Movements) -->
                 <div class="sim-preset-row">
-                  <button type="button" class="sim-preset-btn" data-sim-preset="5000">5.000 €</button>
-                  <button type="button" class="sim-preset-btn" data-sim-preset="8000">8.000 €</button>
-                  <button type="button" class="sim-preset-btn" data-sim-preset="12000">12.000 €</button>
-                  <button type="button" class="sim-preset-btn" data-sim-preset="16000">16.000 €</button>
-                  <button type="button" class="sim-preset-btn" data-sim-preset="20000">20.000 €</button>
-                  <button type="button" class="sim-preset-btn" data-sim-preset="25000">25.000 €</button>
+                  <button type="button" class="sim-preset-btn" data-sim-preset="5000" aria-pressed="false">5.000 €</button>
+                  <button type="button" class="sim-preset-btn active" data-sim-preset="8000" aria-pressed="true">8.000 €</button>
+                  <button type="button" class="sim-preset-btn" data-sim-preset="12000" aria-pressed="false">12.000 €</button>
+                  <button type="button" class="sim-preset-btn" data-sim-preset="16000" aria-pressed="false">16.000 €</button>
+                  <button type="button" class="sim-preset-btn" data-sim-preset="20000" aria-pressed="false">20.000 €</button>
+                  <button type="button" class="sim-preset-btn" data-sim-preset="25000" aria-pressed="false">25.000 €</button>
                 </div>
               </div>
 
@@ -955,6 +1055,7 @@
                   <div id="sim-bar-comm" class="sim-seg-comm" style="width:50%;">50% Community</div>
                   <div id="sim-bar-unito" class="sim-seg-unito" style="width:50%;">50% UniTo</div>
                 </div>
+                <div id="sim-cap-callout" class="sim-cap-callout" style="display:none;" role="status" aria-live="polite"></div>
               </div>
 
               <button type="button" id="apply-sim-budget-btn" class="btn btn-outline" style="width:100%;"
@@ -1074,16 +1175,30 @@
               Compila i campi per sottoporre la tua proposta alla Commissione Terza Missione UniTo e prenotare il primo colloquio col Campaign Manager.
             </p>
 
+            <!-- Riepilogo costo 0,00 € visibile anche per chi salta direttamente al form (Re-design P3) -->
+            <div class="dept-cost-reminder">
+              <strong data-it="✓ Attivazione gratuita per il Dipartimento: 0,00 €" data-en="✓ Free activation for the Department: €0.00">✓ Attivazione gratuita per il Dipartimento: 0,00 €</strong>
+              <span data-it=" (0% trattenute d'Ateneo, formazione e Campaign Manager inclusi)."
+                    data-en=" (0% University deductions, training &amp; Campaign Manager included).">
+                (0% trattenute d'Ateneo, formazione e Campaign Manager inclusi).
+              </span>
+            </div>
+
             <form id="proponi-candidatura-form" novalidate>
-              <!-- 1. Nome e Ruolo Accademico -->
+              <!-- 1. Nome e Ruolo Accademico (vuoto, senza dati di test residui — Re-design P3) -->
               <div class="form-group">
                 <label for="prop-name" data-it="1. Nome, Cognome e Qualifica Accademica (*)" data-en="1. Full Name &amp; Academic Role (*)">
                   1. Nome, Cognome e Qualifica Accademica (*)
                 </label>
-                <input type="text" id="prop-name" name="name" autocomplete="name" class="form-input input-valid"
-                       value="Dott.ssa Chiara Ferrero (Ricercatrice RTD-a)" required aria-invalid="false" aria-describedby="fb-prop-name">
-                <div id="fb-prop-name" class="field-feedback valid" role="status" aria-live="polite">
-                  ✓ Referente scientifico valido.
+                <input type="text" id="prop-name" name="name" autocomplete="name" class="form-input"
+                       placeholder="Es. Dott.ssa Chiara Ferrero (Ricercatrice RTD-a)"
+                       data-placeholder-it="Es. Dott.ssa Chiara Ferrero (Ricercatrice RTD-a)"
+                       data-placeholder-en="E.g. Dr. Chiara Ferrero (Researcher RTD-a)"
+                       required aria-invalid="false" aria-describedby="fb-prop-name">
+                <div id="fb-prop-name" class="field-feedback" role="status" aria-live="polite"
+                     data-it="Inserisci nome, cognome e qualifica del referente UniTo."
+                     data-en="Enter full name and academic role of the UniTo project lead.">
+                  Inserisci nome, cognome e qualifica del referente UniTo.
                 </div>
               </div>
 
@@ -1092,11 +1207,15 @@
                 <label for="prop-email" data-it="2. Email Istituzionale @unito.it (*)" data-en="2. Institutional Email @unito.it (*)">
                   2. Email Istituzionale @unito.it (*)
                 </label>
-                <input type="email" id="prop-email" name="email" autocomplete="email" class="form-input input-valid"
-                       value="chiara.ferrero@unito.it" placeholder="nome.cognome@unito.it"
+                <input type="email" id="prop-email" name="email" autocomplete="email" class="form-input"
+                       placeholder="nome.cognome@unito.it"
+                       data-placeholder-it="nome.cognome@unito.it"
+                       data-placeholder-en="firstname.lastname@unito.it"
                        required aria-invalid="false" aria-describedby="fb-prop-email">
-                <div id="fb-prop-email" class="field-feedback valid" role="status" aria-live="polite">
-                  ✓ Dominio istituzionale @unito.it verificato correttamente.
+                <div id="fb-prop-email" class="field-feedback" role="status" aria-live="polite"
+                     data-it="Riservato a caselle istituzionali @unito.it o @edu.unito.it."
+                     data-en="Restricted to institutional @unito.it or @edu.unito.it email addresses.">
+                  Riservato a caselle istituzionali @unito.it o @edu.unito.it.
                 </div>
               </div>
 
@@ -1104,10 +1223,10 @@
               <div class="two-cols-flex">
                 <div class="form-group col-dept-flex">
                   <label for="prop-dept" data-it="3. Dipartimento UniTo (*)" data-en="3. UniTo Department (*)">3. Dipartimento UniTo (*)</label>
-                  <!-- Prima option vuota per piena conformità W3C Nu Html Checker su select required -->
+                  <!-- Prima option vuota e selezionata di default per piena conformità W3C e form pulito -->
                   <select id="prop-dept" name="department" autocomplete="organization" class="select-control" required>
-                    <option value="">— Seleziona Dipartimento —</option>
-                    <option value="DISAFA" selected>DISAFA — Scienze Agrarie, Forestali e Alimentari</option>
+                    <option value="" selected data-it="— Seleziona Dipartimento —" data-en="— Select Department —">— Seleziona Dipartimento —</option>
+                    <option value="DISAFA">DISAFA — Scienze Agrarie, Forestali e Alimentari</option>
                     <option value="DSCB">DSCB — Scienze Cliniche e Biologiche</option>
                     <option value="DI">DI — Dipartimento di Informatica</option>
                     <option value="MAT">Matematica "Giuseppe Peano"</option>
@@ -1120,10 +1239,15 @@
                 <div class="form-group col-budget-flex">
                   <label for="prop-budget" data-it="4. Budget Totale € (*)" data-en="4. Total Budget € (*)">4. Budget Totale € (*)</label>
                   <input type="number" id="prop-budget" name="budget" autocomplete="transaction-amount"
-                         class="form-input input-valid" value="8000" min="4000" max="25000" step="500"
+                         class="form-input" min="4000" max="25000" step="500"
+                         placeholder="Es. 8000 (4.000–25.000)"
+                         data-placeholder-it="Es. 8000 (4.000–25.000)"
+                         data-placeholder-en="E.g. 8000 (4,000–25,000)"
                          required aria-invalid="false" aria-describedby="fb-prop-budget">
-                  <div id="fb-prop-budget" class="field-feedback valid" role="status" aria-live="polite">
-                    ✓ Quota Community: 4.000 € + Raddoppio UniTo: 4.000 €.
+                  <div id="fb-prop-budget" class="field-feedback" role="status" aria-live="polite"
+                       data-it="Inserisci un budget tra 4.000 € e 25.000 € (o usa il simulatore)."
+                       data-en="Enter a budget between €4,000 and €25,000 (or use the simulator).">
+                    Inserisci un budget tra 4.000 € e 25.000 € (o usa il simulatore).
                   </div>
                 </div>
               </div>
@@ -1133,12 +1257,15 @@
                 <label for="prop-title" data-it="5. Titolo Provvisorio del Progetto di Ricerca (*)" data-en="5. Provisional Project Title (*)">
                   5. Titolo Provvisorio del Progetto di Ricerca (*)
                 </label>
-                <input type="text" id="prop-title" name="project_title" autocomplete="off" class="form-input input-valid"
-                       value="PolliNet: Monitoraggio Bioacustico degli Impollinatori Alpini"
-                       placeholder="Es. PolliNet: Monitoraggio Impollinatori Alpini"
+                <input type="text" id="prop-title" name="project_title" autocomplete="off" class="form-input"
+                       placeholder="Es. PolliNet: Monitoraggio Bioacustico degli Impollinatori Alpini"
+                       data-placeholder-it="Es. PolliNet: Monitoraggio Bioacustico degli Impollinatori Alpini"
+                       data-placeholder-en="E.g. PolliNet: Bioacoustic Monitoring of Alpine Pollinators"
                        required aria-invalid="false" aria-describedby="fb-prop-title">
-                <div id="fb-prop-title" class="field-feedback valid" role="status" aria-live="polite">
-                  ✓ Titolo chiaro e descrittivo.
+                <div id="fb-prop-title" class="field-feedback" role="status" aria-live="polite"
+                     data-it="Inserisci un titolo chiaro e descrittivo (almeno 6 caratteri)."
+                     data-en="Enter a clear and descriptive title (at least 6 characters).">
+                  Inserisci un titolo chiaro e descrittivo (almeno 6 caratteri).
                 </div>
               </div>
 
@@ -1146,19 +1273,24 @@
               <div class="form-group">
                 <label for="prop-abstract" class="label-flex-between">
                   <span data-it="6. Obiettivo Scientifico, Utilizzo Fondi e Impatto (*)" data-en="6. Scientific Goal, Funds Usage &amp; Impact (*)">6. Obiettivo Scientifico, Utilizzo Fondi e Impatto (*)</span>
-                  <small id="abstract-char-count" class="char-counter-small">218 / 600</small>
+                  <small id="abstract-char-count" class="char-counter-small">0 / 600</small>
                 </label>
-                <textarea id="prop-abstract" name="abstract" autocomplete="off" class="form-input input-valid" rows="3" maxlength="600"
-                          required aria-invalid="false" aria-describedby="fb-prop-abstract">Installazione di stazioni bioacustiche smart nelle valli piemontesi per monitorare gli impollinatori selvatici, coinvolgendo scuole e agricoltori locali con dati open-science e linee guida per la biodiversità.</textarea>
-                <div id="fb-prop-abstract" class="field-feedback valid" role="status" aria-live="polite">
-                  ✓ Abstract completo (minimo 30 caratteri soddisfatto).
+                <textarea id="prop-abstract" name="abstract" autocomplete="off" class="form-input" rows="3" maxlength="600"
+                          placeholder="Descrivi in breve l'obiettivo della ricerca, come saranno impiegati i fondi e la ricaduta pubblica (minimo 30 caratteri)..."
+                          data-placeholder-it="Descrivi in breve l'obiettivo della ricerca, come saranno impiegati i fondi e la ricaduta pubblica (minimo 30 caratteri)..."
+                          data-placeholder-en="Briefly describe your research goal, how funds will be used, and public impact (minimum 30 characters)..."
+                          required aria-invalid="false" aria-describedby="fb-prop-abstract"></textarea>
+                <div id="fb-prop-abstract" class="field-feedback" role="status" aria-live="polite"
+                     data-it="Minimo 30 caratteri per descrivere obiettivi e ricaduta pubblica."
+                     data-en="Minimum 30 characters describing goals and public impact.">
+                  Minimo 30 caratteri per descrivere obiettivi e ricaduta pubblica.
                 </div>
               </div>
 
-              <button type="submit" id="prop-submit-btn" class="btn btn-primary" style="width:100%; padding:0.875rem; font-size:1.02rem;">
-                <span aria-hidden="true">🚀</span>
-                <span data-it="Invia Pre-Candidatura alla Commissione UniTo →" data-en="Submit Pre-Application to UniTo Committee →">
-                  Invia Pre-Candidatura alla Commissione UniTo →
+              <button type="submit" id="prop-submit-btn" class="btn btn-primary" style="width:100%; padding:0.875rem; font-size:1.02rem;" disabled>
+                <span aria-hidden="true">🔒</span>
+                <span data-it="Compila tutti i campi obbligatori (@unito.it) per inviare" data-en="Complete all required fields (@unito.it) to submit">
+                  Compila tutti i campi obbligatori (@unito.it) per inviare
                 </span>
               </button>
             </form>
@@ -1166,18 +1298,24 @@
             <!-- BOX DI CONFERMA PRESA IN CARICO + COLLEGAMENTO ALLA DASHBOARD PROGETTISTI -->
             <div id="proponi-success-box" class="proponi-success-card" style="display:none;" role="status" aria-live="polite">
               <div style="font-size:2.6rem; margin-bottom:0.5rem;" aria-hidden="true">🎉</div>
-              <span class="badge badge-active" style="margin-bottom:0.5rem;">Richiesta Registrata • Direzione Ricerca UniTo</span>
+              <span class="badge badge-active" style="margin-bottom:0.5rem;"
+                    data-it="Richiesta Registrata • Direzione Ricerca UniTo"
+                    data-en="Application Recorded • UniTo Research Directorate">
+                Richiesta Registrata • Direzione Ricerca UniTo
+              </span>
               <h3 class="sim-card-title"
                   data-it="Pre-Candidatura Inviata con Successo!" data-en="Pre-Application Successfully Submitted!">
                 Pre-Candidatura Inviata con Successo!
               </h3>
               <p style="font-size:0.9rem; margin-bottom:0.875rem;">
-                Protocollo Ufficiale: <strong>#CAND-UNITO-2026-DISAFA-19</strong>.<br>
-                Progetto: <strong id="conf-proj-title">PolliNet: Monitoraggio Bioacustico degli Impollinatori Alpini</strong><br>
-                Budget: <strong id="conf-proj-budget">8.000 € (4.000 € Community + 4.000 € Match-Funding UniTo)</strong>.
+                <span data-it="Protocollo Ufficiale:" data-en="Official Protocol:">Protocollo Ufficiale:</span> <strong id="conf-proj-protocol">#CAND-UNITO-2026-19</strong>.<br>
+                <span data-it="Progetto:" data-en="Project:">Progetto:</span> <strong id="conf-proj-title">—</strong><br>
+                <span data-it="Budget:" data-en="Budget:">Budget:</span> <strong id="conf-proj-budget">—</strong>.
               </p>
               <p style="font-size:0.84rem; color:#334155; margin-bottom:1.125rem;">
-                Riceverai entro 48 ore lavorative sulla tua casella istituzionale <strong id="conf-proj-email">chiara.ferrero@unito.it</strong> il calendario delle 3 sessioni formative e il contatto della tua Campaign Manager (Dott.ssa Flavia Dian).
+                <span data-it="Riceverai entro 48 ore lavorative sulla tua casella istituzionale" data-en="Within 48 working hours you will receive at your institutional email">Riceverai entro 48 ore lavorative sulla tua casella istituzionale</span>
+                <strong id="conf-proj-email">—</strong>
+                <span data-it="il calendario delle 3 sessioni formative (0,00 € per il Dipartimento) e il contatto della tua Campaign Manager." data-en="the schedule of the 3 training workshops (€0.00 for your Department) and your dedicated Campaign Manager's contact.">il calendario delle 3 sessioni formative (0,00 € per il Dipartimento) e il contatto della tua Campaign Manager.</span>
               </p>
               <div style="display:flex; flex-direction:column; gap:0.625rem;">
                 <button type="button" id="open-dashboard-after-submit" class="btn btn-secondary" style="width:100%;">
@@ -1265,88 +1403,143 @@
   <script src="script.js"></script>
   <!-- Gestione WAI-ARIA dei 3 Pacchetti Servizi, Simulatore Match-Funding con bottoni rapidi e validazione form @unito.it -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const slider = document.getElementById('match-budget-slider');
-      const sliderLabel = document.getElementById('slider-live-label');
-      const simBarComm = document.getElementById('sim-bar-comm');
-      const simBarUnito = document.getElementById('sim-bar-unito');
-      const simCapNote = document.getElementById('sim-cap-note');
-      const applySimBtn = document.getElementById('apply-sim-budget-btn');
+    document.addEventListener("DOMContentLoaded", () => {
+      const slider = document.getElementById("match-budget-slider");
+      const numInput = document.getElementById("match-budget-number");
+      const sliderLabel = document.getElementById("slider-live-label");
+      const simBarComm = document.getElementById("sim-bar-comm");
+      const simBarUnito = document.getElementById("sim-bar-unito");
+      const simCapNote = document.getElementById("sim-cap-note");
+      const simCapCallout = document.getElementById("sim-cap-callout");
+      const applySimBtn = document.getElementById("apply-sim-budget-btn");
 
-      const propForm = document.getElementById('proponi-candidatura-form');
-      const propName = document.getElementById('prop-name');
-      const propEmail = document.getElementById('prop-email');
-      const propDept = document.getElementById('prop-dept');
-      const propBudget = document.getElementById('prop-budget');
-      const propTitle = document.getElementById('prop-title');
-      const propAbstract = document.getElementById('prop-abstract');
-      const propSubmitBtn = document.getElementById('prop-submit-btn');
-      const charCount = document.getElementById('abstract-char-count');
+      const propForm = document.getElementById("proponi-candidatura-form");
+      const propName = document.getElementById("prop-name");
+      const propEmail = document.getElementById("prop-email");
+      const propDept = document.getElementById("prop-dept");
+      const propBudget = document.getElementById("prop-budget");
+      const propTitle = document.getElementById("prop-title");
+      const propAbstract = document.getElementById("prop-abstract");
+      const propSubmitBtn = document.getElementById("prop-submit-btn");
+      const charCount = document.getElementById("abstract-char-count");
 
-      // 1. Selettore Interattivo dei 3 Pacchetti di Supporto con pattern WAI-ARIA Tab completo
+      const touchedFields = new Set();
+      let activePkgKey = "standard";
+
+      // 1. Selettore Interattivo dei 3 Pacchetti di Supporto bilingue (IT / EN) con pattern WAI-ARIA Tab completo
       const PKG_DATA = {
         base: {
-          badge: "Fascia Base • Progetti Divulgativi & Laboratori Didattici",
-          title: "Pacchetto Base UniTo (Per budget da 4.000 € a 6.000 €)",
-          desc: "Include 12 ore di formazione in aula/online, 2 sessioni individuali con Campaign Manager, revisione scheda testuale e kit grafico social.",
-          marketVal: "(Valore 550 € interamente coperto da convenzione UniTo)",
-          r2Deliv: "2 sessioni 1-to-1 con Campaign Manager, editing scheda progetto e kit grafico per i social di Dipartimento",
-          r2Time: "2 – 3 Settimane di Pre-Campagna",
-          r2Cost: "0,00 € (Valore 350 € incluso)",
-          simDefault: 5000
+          simDefault: 5000,
+          it: {
+            badge: "Fascia Base • Progetti Divulgativi & Laboratori Didattici",
+            title: "Pacchetto Base UniTo (Per budget da 4.000 € a 6.000 €)",
+            desc: "Include 12 ore di formazione in aula/online, 2 sessioni individuali con Campaign Manager, revisione scheda testuale e kit grafico social.",
+            marketVal: "(Valore 550 € interamente coperto da convenzione UniTo)",
+            r2Deliv: "2 sessioni 1-to-1 con Campaign Manager, editing scheda progetto e kit grafico per i social di Dipartimento",
+            r2Time: "2 – 3 Settimane di Pre-Campagna",
+            r2Cost: "0,00 € (Valore 350 € incluso)",
+            simJump: "🧮 Simulatore Match-Funding sincronizzato su 5.000 € ↓"
+          },
+          en: {
+            badge: "Base Tier • Outreach & Teaching Lab Projects",
+            title: "UniTo Base Package (For €4,000 – €6,000 budgets)",
+            desc: "Includes 12 hours of classroom/online training, 2 one-on-one sessions with a Campaign Manager, pitch editing, and social graphics kit.",
+            marketVal: "(€550 value 100% covered by the UniTo agreement)",
+            r2Deliv: "2 one-on-one sessions with Campaign Manager, project page editing, and Department social graphics kit",
+            r2Time: "2 – 3 Weeks of Pre-Campaign",
+            r2Cost: "€0.00 (€350 value included)",
+            simJump: "🧮 Match-Funding Simulator synced to €5,000 ↓"
+          }
         },
         standard: {
-          badge: "Fascia Consigliata • Progetti di Ricerca Dipartimentali",
-          title: "Pacchetto Standard UniTo (Ideale per budget da 6.000 € a 15.000 €)",
-          desc: "Include 12 ore di formazione pratica, 3 sessioni individuali da 1 ora con Campaign Manager, revisione completa del pitch e supporto montaggio video.",
-          marketVal: "(Valore 800 € interamente coperto da convenzione UniTo)",
-          r2Deliv: "3 sessioni 1-to-1 con Campaign Manager, editing testo scheda, revisione script video e grafica card",
-          r2Time: "3 – 4 Settimane di Pre-Campagna",
-          r2Cost: "0,00 € (Valore 550 € incluso)",
-          simDefault: 8000
+          simDefault: 8000,
+          it: {
+            badge: "Fascia Consigliata • Progetti di Ricerca Dipartimentali",
+            title: "Pacchetto Standard UniTo (Ideale per budget da 6.000 € a 15.000 €)",
+            desc: "Include 12 ore di formazione pratica, 3 sessioni individuali da 1 ora con Campaign Manager, revisione completa del pitch e supporto montaggio video.",
+            marketVal: "(Valore 800 € interamente coperto da convenzione UniTo)",
+            r2Deliv: "3 sessioni 1-to-1 con Campaign Manager, editing testo scheda, revisione script video e grafica card",
+            r2Time: "3 – 4 Settimane di Pre-Campagna",
+            r2Cost: "0,00 € (Valore 550 € incluso)",
+            simJump: "🧮 Simulatore Match-Funding sincronizzato su 8.000 € ↓"
+          },
+          en: {
+            badge: "Recommended Tier • Departmental Research Projects",
+            title: "UniTo Standard Package (Ideal for €6,000 – €15,000 budgets)",
+            desc: "Includes 12 hours of hands-on training, 3 one-hour coaching sessions with a Campaign Manager, full pitch review, and video editing support.",
+            marketVal: "(€800 value 100% covered by the UniTo agreement)",
+            r2Deliv: "3 one-on-one sessions with Campaign Manager, pitch copywriting, video script review, and card graphics",
+            r2Time: "3 – 4 Weeks of Pre-Campaign",
+            r2Cost: "€0.00 (€550 value included)",
+            simJump: "🧮 Match-Funding Simulator synced to €8,000 ↓"
+          }
         },
         premium: {
-          badge: "Fascia Avanzata • Progetti Interdipartimentali & Grandi Attrezzature",
-          title: "Pacchetto Ricerca Avanzata UniTo (Per budget da 15.000 € a 25.000 €)",
-          desc: "Include formazione intensiva, 5 sessioni strategiche dedicate, supporto riprese/editing video in laboratorio, ufficio stampa d'Ateneo e matching con Partner CSR.",
-          marketVal: "(Valore 1.250 € interamente coperto da convenzione UniTo)",
-          r2Deliv: "5 sessioni strategiche con Senior Campaign Manager, supporto video in laboratorio e coinvolgimento Partner CSR",
-          r2Time: "4 – 5 Settimane di Pre-Campagna",
-          r2Cost: "0,00 € (Valore 900 € incluso)",
-          simDefault: 16000
+          simDefault: 16000,
+          it: {
+            badge: "Fascia Avanzata • Progetti Interdipartimentali & Grandi Attrezzature",
+            title: "Pacchetto Ricerca Avanzata UniTo (Per budget da 15.000 € a 25.000 €)",
+            desc: "Include formazione intensiva, 5 sessioni strategiche dedicate, supporto riprese/editing video in laboratorio, ufficio stampa d'Ateneo e matching con Partner CSR.",
+            marketVal: "(Valore 1.250 € interamente coperto da convenzione UniTo)",
+            r2Deliv: "5 sessioni strategiche con Senior Campaign Manager, supporto video in laboratorio e coinvolgimento Partner CSR",
+            r2Time: "4 – 5 Settimane di Pre-Campagna",
+            r2Cost: "0,00 € (Valore 900 € incluso)",
+            simJump: "🧮 Simulatore Match-Funding sincronizzato su 16.000 € ↓"
+          },
+          en: {
+            badge: "Advanced Tier • Interdepartmental & Major Equipment Projects",
+            title: "UniTo Advanced Research Package (For €15,000 – €25,000 budgets)",
+            desc: "Includes intensive training, 5 dedicated strategy sessions, lab video filming/editing support, University press office, and CSR Partner matching.",
+            marketVal: "(€1,250 value 100% covered by the UniTo agreement)",
+            r2Deliv: "5 strategy sessions with a Senior Campaign Manager, lab video support, and CSR Partner matching",
+            r2Time: "4 – 5 Weeks of Pre-Campaign",
+            r2Cost: "€0.00 (€900 value included)",
+            simJump: "🧮 Match-Funding Simulator synced to €16,000 ↓"
+          }
         }
       };
 
-      const pkgButtons = Array.from(document.querySelectorAll('[data-pkg-tab]'));
+      const pkgButtons = Array.from(document.querySelectorAll("[data-pkg-tab]"));
+
+      function renderPackageTier(key, syncSimulator = false) {
+        activePkgKey = key || activePkgKey || "standard";
+        const entry = PKG_DATA[activePkgKey];
+        if (!entry) return;
+        const lang = sessionStorage.getItem("unito_lang") || "it";
+        const d = lang === "en" ? entry.en : entry.it;
+
+        pkgButtons.forEach(b => {
+          const isCurrent = b.getAttribute("data-pkg-tab") === activePkgKey;
+          b.classList.toggle("active", isCurrent);
+          b.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        });
+        document.getElementById("pkg-badge").textContent = d.badge;
+        document.getElementById("pkg-title").textContent = d.title;
+        document.getElementById("pkg-desc").textContent = d.desc;
+        document.getElementById("pkg-market-val").textContent = d.marketVal;
+        document.getElementById("row-2-deliv").textContent = d.r2Deliv;
+        document.getElementById("row-2-time").textContent = d.r2Time;
+        const r2CostEl = document.getElementById("row-2-cost");
+        if (r2CostEl) r2CostEl.textContent = d.r2Cost;
+        const simLinkEl = document.getElementById("pkg-sim-link");
+        if (simLinkEl) simLinkEl.textContent = d.simJump;
+
+        if (syncSimulator && slider && entry.simDefault) {
+          slider.value = entry.simDefault;
+          if (numInput) numInput.value = entry.simDefault;
+          slider.dispatchEvent(new Event("input"));
+        }
+      }
 
       pkgButtons.forEach((btn, idx) => {
-        btn.addEventListener('click', () => {
-          const key = btn.getAttribute('data-pkg-tab');
-          const d = PKG_DATA[key];
-          if (!d) return;
-          pkgButtons.forEach(b => {
-            const isCurrent = b === btn;
-            b.classList.toggle('active', isCurrent);
-            b.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-          });
-          document.getElementById('pkg-badge').textContent = d.badge;
-          document.getElementById('pkg-title').textContent = d.title;
-          document.getElementById('pkg-desc').textContent = d.desc;
-          document.getElementById('pkg-market-val').textContent = d.marketVal;
-          document.getElementById('row-2-deliv').textContent = d.r2Deliv;
-          document.getElementById('row-2-time').textContent = d.r2Time;
-          const r2CostEl = document.getElementById('row-2-cost');
-          if (r2CostEl) r2CostEl.textContent = d.r2Cost;
-          if (slider && d.simDefault) {
-            slider.value = d.simDefault;
-            slider.dispatchEvent(new Event('input'));
-          }
+        btn.addEventListener("click", () => {
+          renderPackageTier(btn.getAttribute("data-pkg-tab"), true);
         });
 
-        btn.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
             e.preventDefault();
-            const nextIdx = e.key === 'ArrowRight'
+            const nextIdx = e.key === "ArrowRight"
               ? (idx + 1) % pkgButtons.length
               : (idx - 1 + pkgButtons.length) % pkgButtons.length;
             pkgButtons[nextIdx].focus();
@@ -1355,163 +1548,227 @@
         });
       });
 
-      // 2. Aggiornamento Barra Grafica del Simulatore di Match-Funding
+      // 2. Aggiornamento Barra Grafica, Input Numerico, Preset e Callout Cap 10.000 € (Re-design P4)
       function updateVisualSimulator() {
-        const total = Number(slider.value);
+        const lang = sessionStorage.getItem("unito_lang") || "it";
+        const isEn = lang === "en";
+        const total = Math.min(25000, Math.max(4000, Number(slider.value) || 8000));
         const unitoMatch = Math.min(total / 2, 10000);
         const commNeeded = total - unitoMatch;
         const commPct = Math.round((commNeeded / total) * 100);
         const unitoPct = 100 - commPct;
 
-        if (sliderLabel) sliderLabel.textContent = `${total.toLocaleString('it-IT')} €`;
+        if (numInput && document.activeElement !== numInput) {
+          numInput.value = total;
+        }
+        if (sliderLabel) sliderLabel.textContent = `${total.toLocaleString("it-IT")} €`;
         if (simBarComm) {
           simBarComm.style.width = `${commPct}%`;
-          simBarComm.textContent = `${commPct}% Community (${commNeeded.toLocaleString('it-IT')} €)`;
+          simBarComm.textContent = `${commPct}% Community (${commNeeded.toLocaleString("it-IT")} €)`;
         }
         if (simBarUnito) {
           simBarUnito.style.width = `${unitoPct}%`;
-          simBarUnito.textContent = `${unitoPct}% UniTo (${unitoMatch.toLocaleString('it-IT')} €)`;
+          simBarUnito.textContent = `${unitoPct}% UniTo (${unitoMatch.toLocaleString("it-IT")} €)`;
         }
         if (simCapNote) {
           simCapNote.textContent = total > 20000
-            ? 'ℹ️ Tetto massimo di 10.000 € UniTo raggiunto'
-            : '✓ Raddoppio 50% + 50% attivo';
+            ? (isEn ? "ℹ️ University Cap (€10,000) reached" : "ℹ️ Tetto massimo di 10.000 € UniTo raggiunto")
+            : (isEn ? "✓ 50% + 50% doubling active" : "✓ Raddoppio 50% + 50% attivo");
+        }
+        if (simCapCallout) {
+          if (total > 20000) {
+            simCapCallout.style.display = "block";
+            simCapCallout.innerHTML = isEn
+              ? `<strong>ℹ️ Why does UniTo stop at €10,000?</strong> The University matches 50% up to a maximum cap of <strong>€10,000 per project</strong>. For a <strong>€${total.toLocaleString("en-US")}</strong> budget, the remaining <strong>€${commNeeded.toLocaleString("en-US")}</strong> is raised from community backers and CSR partners.`
+              : `<strong>ℹ️ Perché UniTo si ferma a 10.000 €?</strong> Il bando prevede il raddoppio al 50% fino a un <strong>tetto massimo di 10.000 € per progetto</strong>: su <strong>${total.toLocaleString("it-IT")} €</strong>, i restanti <strong>${commNeeded.toLocaleString("it-IT")} €</strong> sono raccolti tramite la community e i partner CSR.`;
+          } else {
+            simCapCallout.style.display = "none";
+            simCapCallout.textContent = "";
+          }
         }
         if (applySimBtn) {
-          applySimBtn.textContent = `↓ Trasferisci questo budget (${total.toLocaleString('it-IT')} €) nel Form di Pre-Candidatura →`;
+          applySimBtn.textContent = isEn
+            ? `↓ Transfer this budget (€${total.toLocaleString("en-US")}) to the Pre-Application Form →`
+            : `↓ Trasferisci questo budget (${total.toLocaleString("it-IT")} €) nel Form di Pre-Candidatura →`;
         }
+
+        document.querySelectorAll("[data-sim-preset]").forEach(btn => {
+          const isMatch = Number(btn.getAttribute("data-sim-preset")) === total;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
       }
 
       if (slider) {
-        slider.addEventListener('input', updateVisualSimulator);
+        slider.addEventListener("input", updateVisualSimulator);
         updateVisualSimulator();
       }
 
+      // Sincronizzazione bidirezionale Input Numerico -> Slider (Re-design P4)
+      if (numInput && slider) {
+        numInput.addEventListener("input", () => {
+          const raw = Number(numInput.value);
+          if (raw >= 4000 && raw <= 25000) {
+            slider.value = raw;
+            slider.dispatchEvent(new Event("input"));
+          }
+        });
+        numInput.addEventListener("blur", () => {
+          const clamped = Math.min(25000, Math.max(4000, Number(numInput.value) || 8000));
+          numInput.value = clamped;
+          slider.value = clamped;
+          slider.dispatchEvent(new Event("input"));
+        });
+      }
+
       // Pulsanti rapidi alternativi allo slider (WCAG 2.2 - 2.5.7 Dragging Movements)
-      document.querySelectorAll('[data-sim-preset]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-sim-preset');
+      document.querySelectorAll("[data-sim-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-sim-preset");
           if (slider) {
             slider.value = val;
-            slider.dispatchEvent(new Event('input'));
+            if (numInput) numInput.value = val;
+            slider.dispatchEvent(new Event("input"));
           }
         });
       });
 
       if (applySimBtn) {
-        applySimBtn.addEventListener('click', () => {
+        applySimBtn.addEventListener("click", () => {
           propBudget.value = slider.value;
-          propBudget.dispatchEvent(new Event('input'));
+          touchedFields.add("prop-budget");
+          propBudget.dispatchEvent(new Event("input"));
           propBudget.focus();
         });
       }
 
-      // 3. Validazione in tempo reale del Form di Pre-Candidatura con aria-invalid dinamico
-      function validateProponiForm() {
+      // 3. Validazione in tempo reale del Form di Pre-Candidatura (pulito all'avvio — Re-design P3)
+      function validateProponiForm(forceAll = false) {
+        const lang = sessionStorage.getItem("unito_lang") || "it";
+        const isEn = lang === "en";
         let valid = true;
 
-        // Nome
-        const fbName = document.getElementById('fb-prop-name');
-        if (propName.value.trim().length < 5) {
-          propName.className = 'form-input input-error';
-          propName.setAttribute('aria-invalid', 'true');
-          fbName.className = 'field-feedback error';
-          fbName.textContent = '⚠️ Inserisci nome, cognome e qualifica del referente UniTo.';
-          valid = false;
-        } else {
-          propName.className = 'form-input input-valid';
-          propName.setAttribute('aria-invalid', 'false');
-          fbName.className = 'field-feedback valid';
-          fbName.textContent = '✓ Referente scientifico valido.';
+        // 1. Nome
+        const fbName = document.getElementById("fb-prop-name");
+        const nameOk = propName.value.trim().length >= 5;
+        if (!nameOk) valid = false;
+        if (forceAll || touchedFields.has("prop-name")) {
+          propName.className = nameOk ? "form-input input-valid" : "form-input input-error";
+          propName.setAttribute("aria-invalid", nameOk ? "false" : "true");
+          fbName.className = nameOk ? "field-feedback valid" : "field-feedback error";
+          fbName.textContent = nameOk
+            ? (isEn ? "✓ Valid project lead name." : "✓ Referente scientifico valido.")
+            : (isEn ? "⚠️ Enter full name and academic role (min. 5 characters)." : "⚠️ Inserisci nome, cognome e qualifica del referente UniTo.");
         }
 
-        // Email Istituzionale @unito.it
-        const fbEmail = document.getElementById('fb-prop-email');
+        // 2. Email Istituzionale @unito.it
+        const fbEmail = document.getElementById("fb-prop-email");
         const emailVal = propEmail.value.trim().toLowerCase();
         const isUnito = /^[^\s@]+@(unito\.it|edu\.unito\.it)$/.test(emailVal);
-        if (!isUnito) {
-          propEmail.className = 'form-input input-error';
-          propEmail.setAttribute('aria-invalid', 'true');
-          fbEmail.className = 'field-feedback error';
-          fbEmail.textContent = '⚠️ È richiesto un indirizzo email istituzionale @unito.it (es. nome.cognome@unito.it).';
-          valid = false;
-        } else {
-          propEmail.className = 'form-input input-valid';
-          propEmail.setAttribute('aria-invalid', 'false');
-          fbEmail.className = 'field-feedback valid';
-          fbEmail.textContent = '✓ Dominio istituzionale @unito.it verificato correttamente.';
+        if (!isUnito) valid = false;
+        if (forceAll || touchedFields.has("prop-email")) {
+          propEmail.className = isUnito ? "form-input input-valid" : "form-input input-error";
+          propEmail.setAttribute("aria-invalid", isUnito ? "false" : "true");
+          fbEmail.className = isUnito ? "field-feedback valid" : "field-feedback error";
+          fbEmail.textContent = isUnito
+            ? (isEn ? "✓ Institutional @unito.it domain verified." : "✓ Dominio istituzionale @unito.it verificato correttamente.")
+            : (isEn ? "⚠️ An institutional @unito.it email is required (e.g. name.surname@unito.it)." : "⚠️ È richiesto un indirizzo email istituzionale @unito.it (es. nome.cognome@unito.it).");
         }
 
-        // Dipartimento
-        if (propDept && !propDept.value) {
-          valid = false;
-        }
+        // 3. Dipartimento
+        const deptOk = Boolean(propDept && propDept.value);
+        if (!deptOk) valid = false;
 
-        // Budget (4.000 - 25.000 €)
-        const fbBud = document.getElementById('fb-prop-budget');
+        // 4. Budget (4.000 - 25.000 €)
+        const fbBud = document.getElementById("fb-prop-budget");
         const bVal = Number(propBudget.value);
-        if (!bVal || bVal < 4000 || bVal > 25000) {
-          propBudget.className = 'form-input input-error';
-          propBudget.setAttribute('aria-invalid', 'true');
-          fbBud.className = 'field-feedback error';
-          fbBud.textContent = '⚠️ Il budget del bando deve essere compreso tra 4.000 € e 25.000 €.';
-          valid = false;
-        } else {
-          const uMatch = Math.min(bVal / 2, 10000);
-          const cShare = bVal - uMatch;
-          propBudget.className = 'form-input input-valid';
-          propBudget.setAttribute('aria-invalid', 'false');
-          fbBud.className = 'field-feedback valid';
-          fbBud.textContent = `✓ Quota Community: ${cShare.toLocaleString('it-IT')} € + Raddoppio UniTo: ${uMatch.toLocaleString('it-IT')} €.`;
+        const budOk = Boolean(bVal && bVal >= 4000 && bVal <= 25000);
+        if (!budOk) valid = false;
+        if (forceAll || touchedFields.has("prop-budget")) {
+          propBudget.className = budOk ? "form-input input-valid" : "form-input input-error";
+          propBudget.setAttribute("aria-invalid", budOk ? "false" : "true");
+          fbBud.className = budOk ? "field-feedback valid" : "field-feedback error";
+          if (!budOk) {
+            fbBud.textContent = isEn
+              ? "⚠️ Budget must be between €4,000 and €25,000."
+              : "⚠️ Il budget del bando deve essere compreso tra 4.000 € e 25.000 €.";
+          } else {
+            const uMatch = Math.min(bVal / 2, 10000);
+            const cShare = bVal - uMatch;
+            fbBud.textContent = isEn
+              ? `✓ Community Share: €${cShare.toLocaleString("en-US")} + UniTo Match: €${uMatch.toLocaleString("en-US")}.`
+              : `✓ Quota Community: ${cShare.toLocaleString("it-IT")} € + Raddoppio UniTo: ${uMatch.toLocaleString("it-IT")} €.`;
+          }
         }
 
-        // Titolo
-        const fbTitle = document.getElementById('fb-prop-title');
-        if (propTitle.value.trim().length < 6) {
-          propTitle.className = 'form-input input-error';
-          propTitle.setAttribute('aria-invalid', 'true');
-          fbTitle.className = 'field-feedback error';
-          fbTitle.textContent = '⚠️ Inserisci un titolo provvisorio di almeno 6 caratteri.';
-          valid = false;
-        } else {
-          propTitle.className = 'form-input input-valid';
-          propTitle.setAttribute('aria-invalid', 'false');
-          fbTitle.className = 'field-feedback valid';
-          fbTitle.textContent = '✓ Titolo chiaro e descrittivo.';
+        // 5. Titolo
+        const fbTitle = document.getElementById("fb-prop-title");
+        const titleOk = propTitle.value.trim().length >= 6;
+        if (!titleOk) valid = false;
+        if (forceAll || touchedFields.has("prop-title")) {
+          propTitle.className = titleOk ? "form-input input-valid" : "form-input input-error";
+          propTitle.setAttribute("aria-invalid", titleOk ? "false" : "true");
+          fbTitle.className = titleOk ? "field-feedback valid" : "field-feedback error";
+          fbTitle.textContent = titleOk
+            ? (isEn ? "✓ Clear and descriptive title." : "✓ Titolo chiaro e descrittivo.")
+            : (isEn ? "⚠️ Enter a provisional title of at least 6 characters." : "⚠️ Inserisci un titolo provvisorio di almeno 6 caratteri.");
         }
 
-        // Abstract
-        const fbAbs = document.getElementById('fb-prop-abstract');
+        // 6. Abstract
+        const fbAbs = document.getElementById("fb-prop-abstract");
         const absLen = propAbstract.value.trim().length;
         if (charCount) charCount.textContent = `${absLen} / 600`;
-        if (absLen < 30) {
-          propAbstract.className = 'form-input input-error';
-          propAbstract.setAttribute('aria-invalid', 'true');
-          fbAbs.className = 'field-feedback error';
-          fbAbs.textContent = `⚠️ Descrivi l'obiettivo scientifico in almeno 30 caratteri (attuali: ${absLen}).`;
-          valid = false;
-        } else {
-          propAbstract.className = 'form-input input-valid';
-          propAbstract.setAttribute('aria-invalid', 'false');
-          fbAbs.className = 'field-feedback valid';
-          fbAbs.textContent = '✓ Abstract completo (minimo 30 caratteri soddisfatto).';
+        const absOk = absLen >= 30;
+        if (!absOk) valid = false;
+        if (forceAll || touchedFields.has("prop-abstract")) {
+          propAbstract.className = absOk ? "form-input input-valid" : "form-input input-error";
+          propAbstract.setAttribute("aria-invalid", absOk ? "false" : "true");
+          fbAbs.className = absOk ? "field-feedback valid" : "field-feedback error";
+          fbAbs.textContent = absOk
+            ? (isEn ? "✓ Complete abstract (minimum 30 characters met)." : "✓ Abstract completo (minimo 30 caratteri soddisfatto).")
+            : (isEn ? `⚠️ Describe the scientific goal in at least 30 characters (current: ${absLen}).` : `⚠️ Descrivi l'obiettivo scientifico in almeno 30 caratteri (attuali: ${absLen}).`);
         }
 
         propSubmitBtn.disabled = !valid;
+        propSubmitBtn.innerHTML = valid
+          ? (isEn
+              ? `<span aria-hidden="true">🚀</span> <span>Submit Pre-Application to UniTo Committee →</span>`
+              : `<span aria-hidden="true">🚀</span> <span>Invia Pre-Candidatura alla Commissione UniTo →</span>`)
+          : (isEn
+              ? `<span aria-hidden="true">🔒</span> <span>Complete all required fields (@unito.it) to submit</span>`
+              : `<span aria-hidden="true">🔒</span> <span>Compila tutti i campi obbligatori (@unito.it) per inviare</span>`);
         return valid;
       }
 
       [propName, propEmail, propDept, propBudget, propTitle, propAbstract].forEach(el => {
         if (el) {
-          el.addEventListener('input', validateProponiForm);
-          el.addEventListener('change', validateProponiForm);
+          el.addEventListener("input", () => {
+            touchedFields.add(el.id);
+            validateProponiForm(false);
+          });
+          el.addEventListener("change", () => {
+            touchedFields.add(el.id);
+            validateProponiForm(false);
+          });
+          el.addEventListener("blur", () => {
+            if (el.value.trim().length > 0) {
+              touchedFields.add(el.id);
+              validateProponiForm(false);
+            }
+          });
         }
+      });
+
+      document.addEventListener("unito:langchange", () => {
+        renderPackageTier(activePkgKey, false);
+        updateVisualSimulator();
+        validateProponiForm(false);
       });
 
       // Popola dati di conferma all'invio del form
       if (propForm) {
-        propForm.addEventListener('submit', (e) => {
-          if (!validateProponiForm()) {
+        propForm.addEventListener("submit", (e) => {
+          if (!validateProponiForm(true)) {
             e.preventDefault();
             e.stopImmediatePropagation();
             return;
@@ -1519,36 +1776,40 @@
           const bVal = Number(propBudget.value) || 8000;
           const uMatch = Math.min(bVal / 2, 10000);
           const cShare = bVal - uMatch;
-          document.getElementById('conf-proj-title').textContent = propTitle.value;
-          document.getElementById('conf-proj-budget').textContent = `${bVal.toLocaleString('it-IT')} € (${cShare.toLocaleString('it-IT')} € Community + ${uMatch.toLocaleString('it-IT')} € Match-Funding UniTo)`;
-          document.getElementById('conf-proj-email').textContent = propEmail.value;
+          const deptCode = (propDept && propDept.value) ? propDept.value : "UNITO";
+          const protoEl = document.getElementById("conf-proj-protocol");
+          if (protoEl) protoEl.textContent = `#CAND-UNITO-2026-${deptCode}-19`;
+          document.getElementById("conf-proj-title").textContent = propTitle.value;
+          document.getElementById("conf-proj-budget").textContent = `${bVal.toLocaleString("it-IT")} € (${cShare.toLocaleString("it-IT")} € Community + ${uMatch.toLocaleString("it-IT")} € Match-Funding UniTo)`;
+          document.getElementById("conf-proj-email").textContent = propEmail.value;
         });
       }
 
       // Apertura della Dashboard Progettisti dopo l'invio della candidatura
       function openDashboardViewDirectly() {
-        const loginModal = document.getElementById('login-modal');
-        const formView = document.getElementById('login-view-form');
-        const dashView = document.getElementById('login-view-dashboard');
+        const loginModal = document.getElementById("login-modal");
+        const formView = document.getElementById("login-view-form");
+        const dashView = document.getElementById("login-view-dashboard");
         if (loginModal && formView && dashView) {
-          formView.style.display = 'none';
-          dashView.style.display = 'block';
-          loginModal.classList.add('open');
+          formView.style.display = "none";
+          dashView.style.display = "block";
+          loginModal.classList.add("open");
         }
       }
 
-      const btnDashAfter = document.getElementById('open-dashboard-after-submit');
-      if (btnDashAfter) btnDashAfter.addEventListener('click', openDashboardViewDirectly);
+      const btnDashAfter = document.getElementById("open-dashboard-after-submit");
+      if (btnDashAfter) btnDashAfter.addEventListener("click", openDashboardViewDirectly);
 
-      const btnResetForm = document.getElementById('reset-proponi-form-btn');
+      const btnResetForm = document.getElementById("reset-proponi-form-btn");
       if (btnResetForm) {
-        btnResetForm.addEventListener('click', () => {
-          document.getElementById('proponi-success-box').style.display = 'none';
-          propForm.style.display = 'block';
+        btnResetForm.addEventListener("click", () => {
+          document.getElementById("proponi-success-box").style.display = "none";
+          propForm.style.display = "block";
         });
       }
 
-      validateProponiForm();
+      renderPackageTier("standard", false);
+      validateProponiForm(false);
     });
   </script>
 </body>
