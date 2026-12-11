@@ -10,8 +10,8 @@
   <meta property="og:title" content="Checkout Donazione Sicura | UniTo Crowd — Funds TOgether">
   <meta property="og:description" content="Completa la tua donazione a sostegno della ricerca scientifica dell'Università di Torino con garanzia O tutto o niente e ricevuta detraibile.">
   <meta property="og:url" content="https://tumolo25.github.io/miei-codici-html/checkout.html">
-  <meta property="og:updated_time" content="2026-11-16T09:00:00Z">
-  <meta property="article:modified_time" content="2026-11-16T09:00:00Z">
+  <meta property="og:updated_time" content="2026-12-11T10:00:00Z">
+  <meta property="article:modified_time" content="2026-12-11T10:00:00Z">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
   {
@@ -23,7 +23,7 @@
         "url": "https://tumolo25.github.io/miei-codici-html/checkout.html",
         "name": "Checkout Donazione Sicura — UniTo Crowd Funds TOgether",
         "inLanguage": "it-IT",
-        "dateModified": "2026-11-16"
+        "dateModified": "2026-12-11"
       },
       {
         "@type": "BreadcrumbList",
@@ -774,19 +774,23 @@
 
               <div class="quick-amounts-row">
                 <button type="button" class="amt-chip" data-set-amt="10" aria-pressed="false"
-                        data-set-rew="Hall of Fame Digitale + Attestato Sostenitore (10 €)">
-                  10 € (Studenti)
+                        data-set-rew="Hall of Fame Digitale + Attestato Sostenitore (10 €)"
+                        data-set-rew-en="Digital Hall of Fame + Official Supporter Certificate (€10)">
+                  <span data-it="10 € (Studenti)" data-en="€10 (Students)">10 € (Studenti)</span>
                 </button>
                 <button type="button" class="amt-chip" data-set-amt="25" aria-pressed="false"
-                        data-set-rew="Contributo Sostenitore + Attestato Ufficiale UniTo (25 €)">
+                        data-set-rew="Contributo Sostenitore + Attestato Ufficiale UniTo (25 €)"
+                        data-set-rew-en="Supporter Pledge + Official UniTo Certificate (€25)">
                   25 €
                 </button>
                 <button type="button" class="amt-chip active" data-set-amt="50" aria-pressed="true"
-                        data-set-rew="Microguida Scientifica + Hall of Fame Digitale (50 €)">
-                  50 € (Più scelto)
+                        data-set-rew="Microguida Scientifica + Hall of Fame Digitale (50 €)"
+                        data-set-rew-en="Scientific Micro-Guide + Digital Hall of Fame (€50)">
+                  <span data-it="50 € (Più scelto)" data-en="€50 (Most popular)">50 € (Più scelto)</span>
                 </button>
                 <button type="button" class="amt-chip" data-set-amt="100" aria-pressed="false"
-                        data-set-rew="Visita Open Lab in Dipartimento UniTo + Report (100 €)">
+                        data-set-rew="Visita Open Lab in Dipartimento UniTo + Report (100 €)"
+                        data-set-rew-en="Open Lab Visit at UniTo Department + Report (€100)">
                   100 € (<span lang="en">Open Lab</span>)
                 </button>
               </div>
@@ -865,7 +869,9 @@
                 Note per i ricercatori o dettagli sulla ricompensa (opzionale)
               </label>
               <textarea id="chk-notes" name="notes" autocomplete="off" class="form-input" rows="2" maxlength="500"
-                        placeholder="Spazio facoltativo per lasciare un messaggio di incoraggiamento al laboratorio UniTo o specificare dettagli per la ricompensa..."></textarea>
+                        placeholder="Spazio facoltativo per lasciare un messaggio di incoraggiamento al laboratorio UniTo o specificare dettagli per la ricompensa..."
+                        data-placeholder-it="Spazio facoltativo per lasciare un messaggio di incoraggiamento al laboratorio UniTo o specificare dettagli per la ricompensa..."
+                        data-placeholder-en="Optional space to leave a message for the UniTo research team or specify reward details..."></textarea>
             </div>
 
             <!-- SEZIONE C: SCELTA METODO DI PAGAMENTO CON FIELDSET E LEGEND (WCAG 1.3.1/3.3.2) -->
@@ -925,6 +931,13 @@
                     <input type="text" id="cc-cvc" name="cvc" autocomplete="cc-csc" class="form-input" value="•••" readonly>
                   </div>
                 </div>
+                <p class="checkout-demo-note">
+                  <strong data-it="ℹ️ Modalità dimostrativa prototipo:" data-en="ℹ️ Prototype Demo Mode:">ℹ️ Modalità dimostrativa prototipo:</strong>
+                  <span data-it=" i dati della carta sono precompilati in sola lettura per permetterti di completare la simulazione in sicurezza senza alcun addebito reale."
+                        data-en=" card fields are pre-filled in read-only mode so you can safely complete the checkout simulation with zero real charges.">
+                    i dati della carta sono precompilati in sola lettura per permetterti di completare la simulazione in sicurezza senza alcun addebito reale.
+                  </span>
+                </p>
               </div>
 
               <!-- Pannello 2: PayPal -->
@@ -945,7 +958,7 @@
                   </span>
                 </strong>
                 <p class="iban-code-box">
-                  <strong>IBAN:</strong> IT60 X020 0801 0460 0010 2648 912 • <strong>Intestatario:</strong> Università degli Studi di Torino - Funds TOgether
+                  <strong>IBAN:</strong> IT60 X020 0801 0460 0010 2648 912 • <strong data-it="Intestatario:" data-en="Beneficiary:">Intestatario:</strong> Università degli Studi di Torino - <span lang="en">Funds TOgether</span>
                 </p>
                 <span data-it="Riceverai queste coordinate e la causale automatica anche nella ricevuta via email."
                       data-en="You will also receive these coordinates and the reference code in your email receipt.">
@@ -974,6 +987,11 @@
             <button type="submit" id="chk-submit-btn" class="btn btn-primary submit-btn-large" disabled>
               🔒 Compila Nome ed Email validi per abilitare la donazione
             </button>
+            <p id="chk-submit-hint" class="checkout-submit-hint" role="status" aria-live="polite"
+               data-it="Per abilitare la conferma, completa: Nome e Cognome • Email valida."
+               data-en="To enable confirmation, complete: First &amp; Last Name • Valid email.">
+              Per abilitare la conferma, completa: Nome e Cognome • Email valida.
+            </p>
           </form>
         </section>
 
@@ -1070,15 +1088,16 @@
 
         <div class="receipt-details-box">
           <div class="receipt-details-header">
-            <h3 class="summary-heading-title"><span aria-hidden="true">📄</span> Ricevuta Ufficiale #UNITO-2026-8492</h3>
-            <span class="badge badge-active">Valida ai fini fiscali (Art. 83 D.Lgs. 117/2017)</span>
+            <h3 class="summary-heading-title"><span aria-hidden="true">📄</span> <span data-it="Ricevuta Ufficiale #UNITO-2026-8492" data-en="Official Receipt #UNITO-2026-8492">Ricevuta Ufficiale #UNITO-2026-8492</span></h3>
+            <span class="badge badge-active" data-it="Valida ai fini fiscali (Art. 83 D.Lgs. 117/2017)" data-en="Valid for tax deduction (Art. 83 Italian D.Lgs. 117/2017)">Valida ai fini fiscali (Art. 83 D.Lgs. 117/2017)</span>
           </div>
-          <p style="margin-bottom:0.5rem;"><strong>Progetto Sostenuto:</strong> <span id="receipt-proj-name">MILK-ACT — Ricerca Scientifica UniTo</span></p>
-          <p style="margin-bottom:0.5rem;"><strong>Sostenitore:</strong> <span id="receipt-donor-name"></span></p>
-          <p style="margin-bottom:0.5rem;"><strong>Conferma inviata via email a:</strong> <span id="receipt-donor-email"></span></p>
-          <p style="margin-bottom:0.5rem;"><strong>Totale Addebitato:</strong> <strong id="receipt-amount"></strong> (0,00 € commissioni)</p>
-          <p style="margin-bottom:0.5rem;"><strong>Impatto Generato in Laboratorio (con Raddoppio UniTo):</strong> <strong id="receipt-doubled"></strong></p>
-          <p><strong>Ricompensa Associata:</strong> <span id="receipt-reward"></span></p>
+          <p style="margin-bottom:0.5rem;"><strong data-it="Progetto Sostenuto:" data-en="Supported Project:">Progetto Sostenuto:</strong> <span id="receipt-proj-name">MILK-ACT — Ricerca Scientifica UniTo</span></p>
+          <p style="margin-bottom:0.5rem;"><strong data-it="Sostenitore:" data-en="Backer:">Sostenitore:</strong> <span id="receipt-donor-name"></span></p>
+          <p style="margin-bottom:0.5rem;"><strong data-it="Conferma inviata via email a:" data-en="Confirmation sent by email to:">Conferma inviata via email a:</strong> <span id="receipt-donor-email"></span></p>
+          <p style="margin-bottom:0.5rem;"><strong data-it="Metodo di Pagamento:" data-en="Payment Method:">Metodo di Pagamento:</strong> <span id="receipt-pay-method">Carta / Prepagata (3D Secure 2.0)</span></p>
+          <p style="margin-bottom:0.5rem;"><strong data-it="Totale Addebitato:" data-en="Total Charged:">Totale Addebitato:</strong> <strong id="receipt-amount"></strong> <span data-it="(0,00 € commissioni)" data-en="(€0.00 fees)">(0,00 € commissioni)</span></p>
+          <p style="margin-bottom:0.5rem;"><strong data-it="Impatto Generato in Laboratorio (con Raddoppio UniTo):" data-en="Total Research Lab Impact (with UniTo 2x Match):">Impatto Generato in Laboratorio (con Raddoppio UniTo):</strong> <strong id="receipt-doubled"></strong></p>
+          <p><strong data-it="Ricompensa Associata:" data-en="Selected Reward:">Ricompensa Associata:</strong> <span id="receipt-reward"></span></p>
         </div>
 
         <div class="no-print" style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
@@ -1086,7 +1105,7 @@
             <span aria-hidden="true">🖨️</span>
             <span data-it="Stampa / Salva Ricevuta in PDF" data-en="Print / Save Receipt as PDF">Stampa / Salva Ricevuta in PDF</span>
           </button>
-          <a href="progetto.html?proj=milk-act#tab-aggiornamenti" class="btn btn-outline"
+          <a href="progetto.html?proj=milk-act#tab-aggiornamenti" id="receipt-back-proj-link" class="btn btn-outline"
              data-it="← Torna alla Scheda Progetto" data-en="← Back to Project Page">
             ← Torna alla Scheda Progetto
           </a>
@@ -1168,35 +1187,92 @@
   <script src="script.js"></script>
   <!-- Gestione importi rapidi, calcolo Match-Funding 2x, metodi di pagamento, aria-invalid e Stepper -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const amountInput = document.getElementById('chk-amount');
-      const nameInput = document.getElementById('chk-name');
-      const emailInput = document.getElementById('chk-email');
-      const submitBtn = document.getElementById('chk-submit-btn');
-      const form = document.getElementById('checkout-form');
+    document.addEventListener("DOMContentLoaded", () => {
+      const amountInput = document.getElementById("chk-amount");
+      const nameInput = document.getElementById("chk-name");
+      const emailInput = document.getElementById("chk-email");
+      const submitBtn = document.getElementById("chk-submit-btn");
+      const form = document.getElementById("checkout-form");
 
-      const summaryProjTitle = document.getElementById('summary-proj-title');
-      const summaryProjDept = document.getElementById('summary-proj-dept');
-      const summaryReward = document.getElementById('summary-reward-title');
-      const summaryMatchShare = document.getElementById('summary-match-share');
-      const summaryDoubledVal = document.getElementById('summary-doubled-val');
-      const breadcrumbProj = document.getElementById('chk-breadcrumb-proj');
+      const summaryProjTitle = document.getElementById("summary-proj-title");
+      const summaryProjDept = document.getElementById("summary-proj-dept");
+      const summaryReward = document.getElementById("summary-reward-title");
+      const summaryMatchShare = document.getElementById("summary-match-share");
+      const summaryDoubledVal = document.getElementById("summary-doubled-val");
+      const breadcrumbProj = document.getElementById("chk-breadcrumb-proj");
+      const receiptBackLink = document.getElementById("receipt-back-proj-link");
 
-      // 1. Inizializza il progetto selezionato in base a sessionStorage o URL
-      const currentProj = sessionStorage.getItem('unito_current_proj') || 'milk-act';
-      if (currentProj === 'speechmate') {
-        summaryProjTitle.textContent = 'SpeechMatE: Matematica Vocale Senza Barriere';
-        summaryProjDept.textContent = 'Dipartimento di Matematica "Giuseppe Peano" — Lab Integr-Abile UniTo';
-        if (breadcrumbProj) {
-          breadcrumbProj.textContent = 'SpeechMatE';
-          breadcrumbProj.setAttribute('href', 'progetto.html?proj=speechmate#main-content');
+      const PROJ_META = {
+        "speechmate": {
+          crumb: "SpeechMatE",
+          href: "progetto.html?proj=speechmate#main-content",
+          backHref: "progetto.html?proj=speechmate#tab-aggiornamenti",
+          it: {
+            title: "SpeechMatE: Matematica Vocale Senza Barriere",
+            dept: `Dipartimento di Matematica "Giuseppe Peano" — Lab Integr-Abile UniTo`
+          },
+          en: {
+            title: "SpeechMatE: Voice-Driven Mathematics Without Barriers",
+            dept: `Dept. of Mathematics "Giuseppe Peano" — Integr-Abile Lab UniTo`
+          }
+        },
+        "beealpine": {
+          crumb: "BeeAlpine",
+          href: "progetto.html?proj=milk-act&ref=beealpine#main-content",
+          backHref: "progetto.html?proj=milk-act&ref=beealpine#tab-aggiornamenti",
+          it: {
+            title: "BeeAlpine: Sensori Bioacustici per la Biodiversità",
+            dept: "DISAFA — Dipartimento di Scienze Agrarie, Forestali e Alimentari UniTo"
+          },
+          en: {
+            title: "BeeAlpine: Bioacoustic Sensors for Alpine Biodiversity",
+            dept: "DISAFA — Dept. of Agricultural, Forest & Food Sciences UniTo"
+          }
+        },
+        "memorie": {
+          crumb: "Memorie in Scena",
+          href: "progetto.html?proj=milk-act&ref=memorie#main-content",
+          backHref: "progetto.html?proj=milk-act&ref=memorie#tab-aggiornamenti",
+          it: {
+            title: "Memorie in Scena: Digitalizzazione Archivi Teatrali",
+            dept: "STUDUM — Dipartimento di Studi Umanistici UniTo"
+          },
+          en: {
+            title: "Stage Memories: Theatrical Archives Digitization",
+            dept: "STUDUM — Department of Humanities UniTo"
+          }
+        },
+        "milk-act": {
+          crumb: "MILK-ACT",
+          href: "progetto.html?proj=milk-act#main-content",
+          backHref: "progetto.html?proj=milk-act#tab-aggiornamenti",
+          it: {
+            title: "MILK-ACT: Proteggere i più piccoli dai virus di domani",
+            dept: "VIRMOLAB — Dipartimento di Scienze Cliniche e Biologiche UniTo"
+          },
+          en: {
+            title: "MILK-ACT: Protecting Premature Newborns from Tomorrow's Viruses",
+            dept: "VIRMOLAB — Dept. of Clinical & Biological Sciences UniTo"
+          }
         }
-      } else {
-        summaryProjTitle.textContent = 'MILK-ACT: Proteggere i più piccoli dai virus di domani';
-        summaryProjDept.textContent = 'VIRMOLAB — Dipartimento di Scienze Cliniche e Biologiche UniTo';
+      };
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const currentProj = urlParams.get("proj") || sessionStorage.getItem("unito_current_proj") || "milk-act";
+
+      // 1. Inizializza e traduce i metadati del progetto selezionato
+      function syncProjectSummary() {
+        const lang = sessionStorage.getItem("unito_lang") || "it";
+        const meta = PROJ_META[currentProj] || PROJ_META["milk-act"];
+        const copy = lang === "en" ? meta.en : meta.it;
+        if (summaryProjTitle) summaryProjTitle.textContent = copy.title;
+        if (summaryProjDept) summaryProjDept.textContent = copy.dept;
         if (breadcrumbProj) {
-          breadcrumbProj.textContent = 'MILK-ACT';
-          breadcrumbProj.setAttribute('href', 'progetto.html?proj=milk-act#main-content');
+          breadcrumbProj.textContent = meta.crumb;
+          breadcrumbProj.setAttribute("href", meta.href);
+        }
+        if (receiptBackLink) {
+          receiptBackLink.setAttribute("href", meta.backHref);
         }
       }
 
@@ -1204,7 +1280,7 @@
       function syncAriaInvalid() {
         [amountInput, nameInput, emailInput].forEach(inp => {
           if (inp) {
-            inp.setAttribute('aria-invalid', inp.classList.contains('input-error') ? 'true' : 'false');
+            inp.setAttribute("aria-invalid", inp.classList.contains("input-error") ? "true" : "false");
           }
         });
       }
@@ -1215,86 +1291,130 @@
         const val = Math.max(0, Number(amountInput.value) || 0);
         const validVal = val >= 5 ? val : 0;
         const doubled = validVal * 2;
-        if (summaryMatchShare) summaryMatchShare.textContent = `+${validVal.toFixed(2).replace('.', ',')} €`;
-        if (summaryDoubledVal) summaryDoubledVal.textContent = `${doubled.toFixed(2).replace('.', ',')} €`;
+        if (summaryMatchShare) summaryMatchShare.textContent = `+${validVal.toFixed(2).replace(".", ",")} €`;
+        if (summaryDoubledVal) summaryDoubledVal.textContent = `${doubled.toFixed(2).replace(".", ",")} €`;
 
-        document.querySelectorAll('.amt-chip').forEach(chip => {
-          const isSelected = Number(chip.getAttribute('data-set-amt')) === val;
-          chip.classList.toggle('active', isSelected);
-          chip.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        document.querySelectorAll(".amt-chip").forEach(chip => {
+          const isSelected = Number(chip.getAttribute("data-set-amt")) === val;
+          chip.classList.toggle("active", isSelected);
+          chip.setAttribute("aria-pressed", isSelected ? "true" : "false");
         });
 
-        const lang = sessionStorage.getItem('unito_lang') || 'it';
+        const lang = sessionStorage.getItem("unito_lang") || "it";
         if (submitBtn) {
           if (!submitBtn.disabled) {
-            submitBtn.textContent = lang === 'en'
-              ? `✓ Confirm & Donate ${validVal.toFixed(2)} € Now →`
-              : `✓ Conferma e Dona Ora (${validVal.toFixed(2).replace('.', ',')} €) →`;
+            submitBtn.textContent = lang === "en"
+              ? `✓ Confirm & Donate €${validVal.toFixed(2)} Now →`
+              : `✓ Conferma e Dona Ora (${validVal.toFixed(2).replace(".", ",")} €) →`;
           } else {
-            submitBtn.textContent = lang === 'en'
-              ? '🔒 Enter valid Name and Email to enable donation'
-              : '🔒 Compila Nome ed Email validi per abilitare la donazione';
+            submitBtn.textContent = lang === "en"
+              ? "🔒 Enter valid Name and Email to enable donation"
+              : "🔒 Compila Nome ed Email validi per abilitare la donazione";
           }
         }
       }
 
       // 4. Click sui pulsanti taglio rapido (10€, 25€, 50€, 100€)
-      document.querySelectorAll('.amt-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          const amt = chip.getAttribute('data-set-amt');
-          const rew = chip.getAttribute('data-set-rew');
+      document.querySelectorAll(".amt-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const lang = sessionStorage.getItem("unito_lang") || "it";
+          const amt = chip.getAttribute("data-set-amt");
+          const rew = lang === "en"
+            ? (chip.getAttribute("data-set-rew-en") || chip.getAttribute("data-set-rew"))
+            : chip.getAttribute("data-set-rew");
           amountInput.value = amt;
           if (summaryReward) summaryReward.textContent = rew;
-          sessionStorage.setItem('unito_checkout_amount', amt);
-          sessionStorage.setItem('unito_checkout_reward', rew);
-          amountInput.dispatchEvent(new Event('input'));
+          sessionStorage.setItem("unito_checkout_amount", amt);
+          sessionStorage.setItem("unito_checkout_reward", rew);
+          amountInput.dispatchEvent(new Event("input"));
           syncExtendedSummary();
         });
       });
 
-      // 5. Gestione Progressive Disclosure sui 3 Metodi di Pagamento
-      const payCards = document.querySelectorAll('[data-pay-card]');
-      const panelCard = document.getElementById('pay-panel-card');
-      const panelPaypal = document.getElementById('pay-panel-paypal');
-      const panelBank = document.getElementById('pay-panel-bank');
+      // 5. Gestione Progressive Disclosure sui 3 Metodi di Pagamento (mouse + tastiera radio)
+      const payCards = document.querySelectorAll("[data-pay-card]");
+      const payRadios = document.querySelectorAll('input[name="pay_method"]');
+      const panelCard = document.getElementById("pay-panel-card");
+      const panelPaypal = document.getElementById("pay-panel-paypal");
+      const panelBank = document.getElementById("pay-panel-bank");
+
+      function selectPayMethod(method) {
+        payCards.forEach(c => {
+          const isMatch = c.getAttribute("data-pay-card") === method;
+          c.classList.toggle("active", isMatch);
+          const radio = c.querySelector('input[type="radio"]');
+          if (radio && isMatch) radio.checked = true;
+        });
+        if (panelCard) panelCard.style.display = method === "card" ? "block" : "none";
+        if (panelPaypal) panelPaypal.style.display = method === "paypal" ? "block" : "none";
+        if (panelBank) panelBank.style.display = method === "bank" ? "block" : "none";
+      }
 
       payCards.forEach(card => {
-        card.addEventListener('click', () => {
-          const method = card.getAttribute('data-pay-card');
-          payCards.forEach(c => c.classList.remove('active'));
-          card.classList.add('active');
-          const radio = card.querySelector('input[type="radio"]');
-          if (radio) radio.checked = true;
-
-          panelCard.style.display = method === 'card' ? 'block' : 'none';
-          panelPaypal.style.display = method === 'paypal' ? 'block' : 'none';
-          panelBank.style.display = method === 'bank' ? 'block' : 'none';
+        card.addEventListener("click", () => {
+          selectPayMethod(card.getAttribute("data-pay-card"));
         });
       });
 
+      payRadios.forEach(radio => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) selectPayMethod(radio.value);
+        });
+      });
+
+      function getSelectedPayLabel() {
+        const lang = sessionStorage.getItem("unito_lang") || "it";
+        const checked = document.querySelector('input[name="pay_method"]:checked');
+        const val = checked ? checked.value : "card";
+        if (val === "bank") {
+          return lang === "en"
+            ? "Bank Transfer (Official UniTo IBAN: IT60 X020 0801 0460 0010 2648 912)"
+            : "Bonifico Bancario (IBAN UniTo: IT60 X020 0801 0460 0010 2648 912)";
+        }
+        if (val === "paypal") {
+          return "PayPal Express (0,00 €)";
+        }
+        return lang === "en"
+          ? "Credit / Prepaid Card (3D Secure 2.0 — Demo)"
+          : "Carta / Prepagata (3D Secure 2.0 — Demo)";
+      }
+
       if (form) {
-        form.addEventListener('input', () => setTimeout(syncExtendedSummary, 10));
-        form.addEventListener('submit', () => {
+        form.addEventListener("input", () => setTimeout(syncExtendedSummary, 10));
+        form.addEventListener("change", () => setTimeout(syncExtendedSummary, 10));
+        form.addEventListener("submit", () => {
           setTimeout(() => {
             syncAriaInvalid();
-            if (document.getElementById('checkout-receipt-box').style.display === 'block') {
-              const step2 = document.getElementById('step-indicator-2');
-              const step3 = document.getElementById('step-indicator-3');
-              step2.className = 'step-item done';
-              step2.removeAttribute('aria-current');
-              document.getElementById('step-circle-2').textContent = '✓';
-              step3.className = 'step-item current';
-              step3.setAttribute('aria-current', 'step');
+            const receiptBox = document.getElementById("checkout-receipt-box");
+            if (receiptBox && receiptBox.style.display === "block") {
+              const lang = sessionStorage.getItem("unito_lang") || "it";
+              const step2 = document.getElementById("step-indicator-2");
+              const step3 = document.getElementById("step-indicator-3");
+              step2.className = "step-item done";
+              step2.removeAttribute("aria-current");
+              document.getElementById("step-circle-2").textContent = "✓";
+              step3.className = "step-item current";
+              step3.setAttribute("aria-current", "step");
 
               const amt = Number(amountInput.value) || 50;
-              document.getElementById('receipt-proj-name').textContent = summaryProjTitle.textContent;
-              document.getElementById('receipt-doubled').textContent = `${(amt * 2).toFixed(2).replace('.', ',')} € (${amt} € tuoi + ${amt} € Cofinanziamento UniTo)`;
-              document.getElementById('receipt-reward').textContent = summaryReward.textContent;
+              document.getElementById("receipt-proj-name").textContent = summaryProjTitle.textContent;
+              const payMethodEl = document.getElementById("receipt-pay-method");
+              if (payMethodEl) payMethodEl.textContent = getSelectedPayLabel();
+              document.getElementById("receipt-doubled").textContent = lang === "en"
+                ? `€${(amt * 2).toFixed(2)} (€${amt} yours + €${amt} UniTo Match-Funding)`
+                : `${(amt * 2).toFixed(2).replace(".", ",")} € (${amt} € tuoi + ${amt} € Cofinanziamento UniTo)`;
+              document.getElementById("receipt-reward").textContent = summaryReward.textContent;
             }
           }, 20);
         });
       }
 
+      document.addEventListener("unito:langchange", () => {
+        syncProjectSummary();
+        setTimeout(syncExtendedSummary, 10);
+      });
+
+      syncProjectSummary();
       syncExtendedSummary();
     });
   </script>
